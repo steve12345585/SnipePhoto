@@ -1,7 +1,7 @@
 //! Tests that run paint commands, moved from the engine-core `multichannel_cmds` tests: 4 test(s).
 
-use photocraft_doc::Document;
-use photocraft_engine::Session;
+use snipephoto_doc::Document;
+use snipephoto_engine::Session;
 use serde_json::json;
 
 fn session(mode: &str, depth: u64) -> Session {
@@ -57,7 +57,7 @@ fn flattens_layers_and_keeps_alpha_channels() {
 
 #[test]
 fn targeted_alpha_channel_stays_targeted_across_conversions() {
-    use photocraft_engine::channel_cmds::ChannelTarget;
+    use snipephoto_engine::channel_cmds::ChannelTarget;
     let mut s = session("rgb", 8);
     s.execute("channel.new", json!({})).unwrap();
     let view = |s: &Session| s.active().unwrap().channel_view.clone();
@@ -87,7 +87,7 @@ fn psd_stores_ink_as_dark() {
     let mut s = session("grayscale", 8);
     s.execute("edit.fill", json!({"color": "#000000"})).unwrap();
     s.execute("image.mode.multichannel", json!({})).unwrap();
-    let file = photocraft_io::document_to_psd(doc(&s)).unwrap();
+    let file = snipephoto_io::document_to_psd(doc(&s)).unwrap();
     let merged = file.decode_merged().unwrap();
     assert!(merged.iter().all(|&b| b == 0), "solid black ink is stored as 0");
 }
@@ -97,9 +97,9 @@ fn flat_export_prints_the_inks() {
     let mut s = session("grayscale", 8);
     s.execute("edit.fill", json!({"color": "#000000"})).unwrap();
     s.execute("image.mode.multichannel", json!({})).unwrap();
-    let out = photocraft_io::export(doc(&s), "x.png", &photocraft_io::ExportOptions::default()).unwrap();
-    let back = photocraft_io::import("x.png", &out.bytes).unwrap().document;
-    let px = photocraft_compose::flatten(&back).get(3, 3);
+    let out = snipephoto_io::export(doc(&s), "x.png", &snipephoto_io::ExportOptions::default()).unwrap();
+    let back = snipephoto_io::import("x.png", &out.bytes).unwrap().document;
+    let px = snipephoto_compose::flatten(&back).get(3, 3);
     // Solid process black ink, not paper.
     assert!(px[0] < 0.3 && px[3] > 0.99, "{px:?}");
 }

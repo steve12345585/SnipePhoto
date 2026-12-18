@@ -1,8 +1,8 @@
 //! Final-render coverage for #7989, extending the boundary fix in #8012.
-use photocraft_algo::liquify::{LiquifyField, LiquifyStroke, LiquifyTool, apply_liquify};
-use photocraft_color::{ColorMode, PixelFormat, SampleType};
-use photocraft_geom::Rect;
-use photocraft_raster::Surface;
+use snipephoto_algo::liquify::{LiquifyField, LiquifyStroke, LiquifyTool, apply_liquify};
+use snipephoto_color::{ColorMode, PixelFormat, SampleType};
+use snipephoto_geom::Rect;
+use snipephoto_raster::Surface;
 
 fn bounds() -> Rect {
     // Cross the tile boundary at x=256, with a nonzero origin on both axes.

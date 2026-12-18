@@ -10,13 +10,13 @@
 //! Impressionist was not measured: those strokes lay their dabs over the pixels in Normal, as
 //! they did before Behind existed.
 
-use photocraft_color::{BlendMode, ColorMode, PixelFormat};
-use photocraft_compose::pattern::{Placement, Tile, render};
-use photocraft_doc::{LayerId, Pattern};
-use photocraft_geom::Rect;
-use photocraft_paint::retouch::{Footprint, Region, alpha_index, apply_coverage, apply_dab_stroke, over_native};
-use photocraft_paint::{Stroke, StrokePoint};
-use photocraft_raster::{Surface, from_rgba_into, to_rgba};
+use snipephoto_color::{BlendMode, ColorMode, PixelFormat};
+use snipephoto_compose::pattern::{Placement, Tile, render};
+use snipephoto_doc::{LayerId, Pattern};
+use snipephoto_geom::Rect;
+use snipephoto_paint::retouch::{Footprint, Region, alpha_index, apply_coverage, apply_dab_stroke, over_native};
+use snipephoto_paint::{Stroke, StrokePoint};
+use snipephoto_raster::{Surface, from_rgba_into, to_rgba};
 use serde_json::{Value, json};
 
 use super::{bad, blend_param, damage_json, flag, has_pixel_layer, parse_brush, reject_huge_stroke};
@@ -102,7 +102,7 @@ impl Setup {
         reject_huge_stroke(CMD, &stroke)?;
         let seed = p.get("seed").and_then(Value::as_u64).unwrap_or_else(|| {
             let bytes = p.get("points").map(std::string::ToString::to_string).unwrap_or_default();
-            photocraft_paint::rng::seed_from_bytes(bytes.as_bytes())
+            snipephoto_paint::rng::seed_from_bytes(bytes.as_bytes())
         });
         stroke.brush.seed = seed;
         Ok(Self { stroke, id, mode, behind, aligned, impressionist, pat, tile, phase, scale, angle })
@@ -349,7 +349,7 @@ fn stamp_dab(work: &mut Region, fmt: &PixelFormat, tile: &Tile, fp: &Footprint, 
                 }
             } else {
                 let d = to_rgba(fmt, dst);
-                let o = photocraft_color::blend::composite(mode, d, px, k);
+                let o = snipephoto_color::blend::composite(mode, d, px, k);
                 from_rgba_into(fmt, o, &mut enc);
                 if let Some(out) = enc.get(..n) {
                     dst.copy_from_slice(out);
@@ -372,7 +372,7 @@ mod tests {
     use super::*;
 
     fn stroke(points: &[(f64, f64)], size: f32) -> Stroke {
-        let brush = photocraft_paint::BrushSettings { size, ..Default::default() };
+        let brush = snipephoto_paint::BrushSettings { size, ..Default::default() };
         Stroke { brush, points: points.iter().map(|&(x, y)| StrokePoint::new(x, y, 1.0)).collect() }
     }
 

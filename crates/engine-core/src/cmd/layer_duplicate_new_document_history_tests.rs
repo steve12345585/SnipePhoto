@@ -1,5 +1,5 @@
-use photocraft_color::{ColorMode, SampleType};
-use photocraft_doc::LayerId;
+use snipephoto_color::{ColorMode, SampleType};
+use snipephoto_doc::LayerId;
 use serde_json::json;
 
 use crate::{DocState, Session};

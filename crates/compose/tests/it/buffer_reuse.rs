@@ -1,6 +1,6 @@
-use photocraft_compose::Buffer;
-use photocraft_geom::Rect;
-use photocraft_raster::scratch;
+use snipephoto_compose::Buffer;
+use snipephoto_geom::Rect;
+use snipephoto_raster::scratch;
 
 /// Restores idle release even when an assertion fails.
 struct IdleReleaseOff;

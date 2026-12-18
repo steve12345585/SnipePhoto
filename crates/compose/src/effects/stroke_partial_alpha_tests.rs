@@ -1,6 +1,6 @@
-use photocraft_color::{BlendMode, Color, ColorMode, SampleType};
-use photocraft_doc::{Document, Effect, FxCommon, FxPaint, Layer, StrokeFx, StrokePosition};
-use photocraft_geom::{Rect, Size};
+use snipephoto_color::{BlendMode, Color, ColorMode, SampleType};
+use snipephoto_doc::{Document, Effect, FxCommon, FxPaint, Layer, StrokeFx, StrokePosition};
+use snipephoto_geom::{Rect, Size};
 
 /// The three squares and blue stroke measured in issue #15002.
 fn fixture(depth: SampleType, position: StrokePosition) -> Document {

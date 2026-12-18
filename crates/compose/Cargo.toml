@@ -1,5 +1,5 @@
 [package]
-name = "photocraft-compose"
+name = "snipephoto-compose"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,11 +8,11 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-photocraft-geom = { workspace = true }
-photocraft-color = { workspace = true }
-photocraft-raster = { workspace = true }
-photocraft-doc = { workspace = true }
-photocraft-vector = { workspace = true }
+snipephoto-geom = { workspace = true }
+snipephoto-color = { workspace = true }
+snipephoto-raster = { workspace = true }
+snipephoto-doc = { workspace = true }
+snipephoto-vector = { workspace = true }
 craft-cms = { workspace = true }
 flate2 = { workspace = true }
 
@@ -22,7 +22,7 @@ rayon = { workspace = true }
 [dev-dependencies]
 proptest = { workspace = true }
 criterion = { workspace = true }
-photocraft-paint = { workspace = true }
+snipephoto-paint = { workspace = true }
 
 [[bench]]
 name = "compose"

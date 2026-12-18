@@ -1,5 +1,5 @@
 [package]
-name = "photocraft-engine-vector"
+name = "snipephoto-engine-vector"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -7,25 +7,25 @@ license.workspace = true
 [lints]
 workspace = true
 
-# The vector-area commands of the engine (photocraft#15710): align, layer comps, layer CSS and XMP,
+# The vector-area commands of the engine (snipephoto#15710): align, layer comps, layer CSS and XMP,
 # notes, path editing, rasterize style, smart-object SVG, traps and the type commands for areas,
-# carets, masks and styles. Built on photocraft-engine-core.
+# carets, masks and styles. Built on snipephoto-engine-core.
 [dependencies]
-photocraft-engine-core = { workspace = true }
+snipephoto-engine-core = { workspace = true }
 craft-cms = { workspace = true }
 craft-xml = { workspace = true }
-photocraft-algo = { workspace = true }
-photocraft-codecs = { workspace = true }
-photocraft-color = { workspace = true }
-photocraft-compose = { workspace = true }
-photocraft-doc = { workspace = true }
-photocraft-format = { workspace = true }
-photocraft-geom = { workspace = true }
-photocraft-io = { workspace = true }
-photocraft-paint = { workspace = true }
-photocraft-raster = { workspace = true }
-photocraft-text = { workspace = true }
-photocraft-vector = { workspace = true }
+snipephoto-algo = { workspace = true }
+snipephoto-codecs = { workspace = true }
+snipephoto-color = { workspace = true }
+snipephoto-compose = { workspace = true }
+snipephoto-doc = { workspace = true }
+snipephoto-format = { workspace = true }
+snipephoto-geom = { workspace = true }
+snipephoto-io = { workspace = true }
+snipephoto-paint = { workspace = true }
+snipephoto-raster = { workspace = true }
+snipephoto-text = { workspace = true }
+snipephoto-vector = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 rayon = { workspace = true }
@@ -36,9 +36,9 @@ flate2 = { workspace = true }
 
 # Core's allocation failpoints, which the notes import and Type Mask tests arm.
 [dev-dependencies]
-photocraft-engine-core = { workspace = true, features = ["failpoints"] }
-photocraft-io = { workspace = true, features = ["testgen"] }
-photocraft-testkit = { workspace = true }
+snipephoto-engine-core = { workspace = true, features = ["failpoints"] }
+snipephoto-io = { workspace = true, features = ["testgen"] }
+snipephoto-testkit = { workspace = true }
 
 [features]
 # Real-file corpus tests (opt-in; `cargo xtask test-corpus`). Fail when the corpus is missing.

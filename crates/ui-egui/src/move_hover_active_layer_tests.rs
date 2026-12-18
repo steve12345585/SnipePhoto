@@ -1,5 +1,5 @@
 use egui::Modifiers;
-use photocraft_geom::Rect;
+use snipephoto_geom::Rect;
 use serde_json::json;
 
 use crate::guide_cursor_tests::{harness, hover};

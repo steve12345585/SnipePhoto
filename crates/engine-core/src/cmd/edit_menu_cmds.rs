@@ -8,11 +8,11 @@
 use crate::preset_store::PresetStoreExt;
 use crate::presets::PresetsExt;
 use crate::presets::presets_changed;
-use photocraft_color::{BlendMode, PixelFormat};
-use photocraft_doc::vector::Path;
-use photocraft_doc::{Document, Layer, LayerContent, LayerId};
-use photocraft_geom::Rect;
-use photocraft_raster::{Surface, from_rgba_into, to_rgba};
+use snipephoto_color::{BlendMode, PixelFormat};
+use snipephoto_doc::vector::Path;
+use snipephoto_doc::{Document, Layer, LayerContent, LayerId};
+use snipephoto_geom::Rect;
+use snipephoto_raster::{Surface, from_rgba_into, to_rgba};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
@@ -219,7 +219,7 @@ fn export_import(s: &mut Session, p: &Value) -> Result<Value> {
                 format: PRESET_FORMAT.into(),
                 version: 1,
                 brushes: if want("brushes") {
-                    let mut out: Vec<photocraft_paint::BrushPreset> =
+                    let mut out: Vec<snipephoto_paint::BrushPreset> =
                         s.tools.presets.iter().filter(|b| !b.builtin || bool_or(p, "includeBuiltins", false)).cloned().collect();
                     // The file embeds every bitmap: load the tips the preset store keeps (#1843).
                     for b in &mut out {

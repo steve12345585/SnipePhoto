@@ -1,4 +1,4 @@
-use photocraft_geom::Rect;
+use snipephoto_geom::Rect;
 
 use super::{ellipse_surface, feather};
 

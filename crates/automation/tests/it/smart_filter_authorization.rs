@@ -1,14 +1,14 @@
 //! Stored smart-filter parameters must not grant automation ambient filesystem access.
-use photocraft_engine::actions_cmds::ActionsExt;
+use snipephoto_engine::actions_cmds::ActionsExt;
 use std::path::Path;
 use std::sync::Arc;
 
 use crate::smart_filter_fixture as fixture;
 
 use fixture::{Fixture, assert_denied, cube, path_params};
-use photocraft_automation::{Headless, workspace::authorize_desktop_engine_step};
-use photocraft_doc::LayerContent;
-use photocraft_engine::{
+use snipephoto_automation::{Headless, workspace::authorize_desktop_engine_step};
+use snipephoto_doc::LayerContent;
+use snipephoto_engine::{
     Session,
     actions_cmds::{Action, ActionStep},
     jobs::Started,
@@ -186,7 +186,7 @@ fn a_new_displace_map_outside_the_workspace_is_refused_before_it_is_read() {
         sm.smart_filters[0].params.clone()
     };
     let before = params(&h);
-    let map = photocraft_io::smart_map::displace_embedded_map(&before).expect("the open document's map, embedded");
+    let map = snipephoto_io::smart_map::displace_embedded_map(&before).expect("the open document's map, embedded");
     assert!(map.data.iter().all(|v| *v < 0.9), "the grey map");
     let doc = h.session.active().unwrap().doc.clone();
     let edit = json!({"layer": layer.0, "params": {"mapPath": f.outside("white.png")}});

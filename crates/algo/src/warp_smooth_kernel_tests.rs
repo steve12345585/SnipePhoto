@@ -3,9 +3,9 @@
 
 use super::*;
 use crate::transform::Homography;
-use photocraft_color::{ColorMode, SampleType};
-use photocraft_geom::Affine;
-use photocraft_geom::warp::{Warp, WarpStyle};
+use snipephoto_color::{ColorMode, SampleType};
+use snipephoto_geom::Affine;
+use snipephoto_geom::warp::{Warp, WarpStyle};
 
 const SMOOTH: [&str; 5] = ["bicubic", "bicubicSharper", "bicubicSmoother", "bicubicAutomatic", "bilinear"];
 

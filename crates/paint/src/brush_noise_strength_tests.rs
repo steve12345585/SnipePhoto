@@ -1,7 +1,7 @@
 //! #17317: own 60 px strokes on an 800x400 logical frame, sampled without 8-bit quantization.
 
-use photocraft_color::PixelFormat;
-use photocraft_raster::Surface;
+use snipephoto_color::PixelFormat;
+use snipephoto_raster::Surface;
 
 use crate::{BrushSettings, StrokePoint, render_stroke};
 

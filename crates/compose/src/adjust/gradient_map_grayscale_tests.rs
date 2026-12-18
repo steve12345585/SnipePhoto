@@ -1,7 +1,7 @@
-use photocraft_color::convert::{linear_to_srgb, srgb_to_lab};
-use photocraft_color::{Color, ColorMode, PixelFormat, SampleType};
-use photocraft_doc::{Adjustment, Document, Layer, LayerContent, Size};
-use photocraft_raster::Surface;
+use snipephoto_color::convert::{linear_to_srgb, srgb_to_lab};
+use snipephoto_color::{Color, ColorMode, PixelFormat, SampleType};
+use snipephoto_doc::{Adjustment, Document, Layer, LayerContent, Size};
+use snipephoto_raster::Surface;
 
 use super::{Transfer, apply_depth, apply_in};
 use crate::{Buffer, Rect, flatten_to_surface};

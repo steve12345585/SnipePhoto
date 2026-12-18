@@ -1,7 +1,7 @@
 //! The document background colour still applies when the source mask owns the toolbox swatches.
 
-use photocraft_doc::{Document, LayerId};
-use photocraft_engine::Session;
+use snipephoto_doc::{Document, LayerId};
+use snipephoto_engine::Session;
 use serde_json::json;
 
 const GREEN: [u8; 4] = [0, 200, 0, 255];

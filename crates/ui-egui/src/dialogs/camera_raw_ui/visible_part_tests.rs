@@ -5,17 +5,17 @@ use craft::host::queue::Cancel;
 use craft::imaging::raw::RawDevelopSettings as CameraRaw;
 use craft::ui::canvas::PixelRect as RasterRect;
 use egui::{Color32, ColorImage};
-use photocraft_geom::Rect;
+use snipephoto_geom::Rect;
 use serde_json::json;
 
 use super::convert::open_pixels;
 use super::open::Coverage;
 use super::*;
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 
 /// A 2400 × 1200 layer with fine detail (a one-pixel grid), so the proxy is a reduction, and the dialog open on it.
-fn large_app() -> Box<PhotocraftApp> {
-    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), Default::default());
+fn large_app() -> Box<SnipePhotoApp> {
+    let mut app = SnipePhotoApp::new(snipephoto_engine::Session::new(), Default::default());
     let ctx = app.ctx().clone();
     app.run("file.new", json!({"width": 2400, "height": 1200})).unwrap();
     app.run("layer.new.layer", json!({})).unwrap();
@@ -32,7 +32,7 @@ fn large_app() -> Box<PhotocraftApp> {
     app
 }
 
-fn source(app: &PhotocraftApp) -> Arc<PcRawSource> {
+fn source(app: &SnipePhotoApp) -> Arc<PcRawSource> {
     app.raw.as_ref().expect("RAW Develop is open").source.clone()
 }
 
@@ -41,7 +41,7 @@ fn request(order: u64, settings: &CameraRaw, visible: RasterRect, zoom: f64) -> 
 }
 
 /// Runs the refinement until the part on screen is refined.
-fn wait_refined(app: &PhotocraftApp) {
+fn wait_refined(app: &SnipePhotoApp) {
     let source = source(app);
     for _ in 0..6000 {
         let mut detail = source.detail.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -178,7 +178,7 @@ fn a_refined_part_shows_what_the_whole_develop_shows() {
     let surface = st.doc.layer(st.active_layer.unwrap()).unwrap().surface().unwrap().clone();
     let area = Rect::new(0, 0, 2400, 1200);
     let inputs = DevelopInputs { pixel_scale: 1.0, ..source.inputs };
-    let whole = photocraft_engine::lens_cmds::camera_raw_surface(&surface, area, &strong, &inputs);
+    let whole = snipephoto_engine::lens_cmds::camera_raw_surface(&surface, area, &strong, &inputs);
     let display = &source.after.display;
     for (rect, shown) in [(left, shown_left), (top, shown_top)] {
         let expected =

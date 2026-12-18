@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Stage the PhotoCraft Nightly-only handoff for the Arch packager.
+# Stage the Snipe Photo Nightly-only handoff for the Arch packager.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -11,9 +11,9 @@ stage="$work/$basename"
 
 mkdir -p "$work"
 cp -R "$source_tree" "$stage"
-mkdir "$stage/bin/.photocraft-nightly"
-mv "$stage/bin/photocraft" "$stage/bin/.photocraft-nightly/photocraft"
-cp "$here/nightly-arch-launch.sh" "$stage/bin/photocraft"
-chmod 755 "$stage/bin/photocraft"
+mkdir "$stage/bin/.snipephoto-nightly"
+mv "$stage/bin/snipephoto" "$stage/bin/.snipephoto-nightly/snipephoto"
+cp "$here/nightly-arch-launch.sh" "$stage/bin/snipephoto"
+chmod 755 "$stage/bin/snipephoto"
 tar -C "$work" -czf "$destination/$basename.tar.gz" "$basename"
 echo "wrote $destination/$basename.tar.gz"

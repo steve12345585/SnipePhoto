@@ -7,7 +7,7 @@
 use craft::layers::ui::tree::LayerPart;
 use craft::ui::list::ThumbSize;
 use egui::{Rect, Vec2};
-use photocraft_engine::Session;
+use snipephoto_engine::Session;
 use serde_json::json;
 
 use crate::layers_panel_nodes::{H, harness, row, thumb};

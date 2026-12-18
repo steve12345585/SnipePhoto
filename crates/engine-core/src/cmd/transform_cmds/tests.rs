@@ -349,17 +349,17 @@ fn a_missing_font_type_record_keeps_its_descriptors_through_a_transform() {
     s.edit("psd record", |doc, _| {
         let dpi = doc.resolution_dpi;
         let LayerContent::Text(t) = &mut doc.layer_mut(id).unwrap().content else { panic!() };
-        t.psd_raw = photocraft_text::psd::build_tysh(t, dpi, Some([-3.0, -61.0, 517.0, 19.0])).map(std::sync::Arc::new);
+        t.psd_raw = snipephoto_text::psd::build_tysh(t, dpi, Some([-3.0, -61.0, 517.0, 19.0])).map(std::sync::Arc::new);
         Ok(())
     })
     .unwrap();
     let before = {
         let LayerContent::Text(t) = &s.active().unwrap().doc.layer(id).unwrap().content else { panic!() };
-        photocraft_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap()
+        snipephoto_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap()
     };
     s.execute("edit.transform", json!({"layer": id.0, "matrix": [1, 0, 0, 1, 25, 5]})).unwrap();
     let LayerContent::Text(t) = &s.active().unwrap().doc.layer(id).unwrap().content else { panic!("still a type layer") };
-    let after = photocraft_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap();
+    let after = snipephoto_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap();
     assert_eq!(after.transform.m, t.transform.m, "the transform follows");
     assert!(after.text == before.text && after.warp == before.warp && after.bounds == before.bounds, "the descriptors are the file's");
 }
@@ -411,7 +411,7 @@ fn a_type_layer_with_a_missing_font_transforms_its_pixels() {
     let c = t.cache.as_ref().unwrap();
     assert_eq!(c.content_bounds(), Rect::new(45, 35, 65, 45));
     assert!(c.pixel(55, 40)[0] > 0.99);
-    let saved = photocraft_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap().transform;
+    let saved = snipephoto_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap().transform;
     assert!((saved.m[4] - 35.0).abs() < 1e-9 && (saved.m[5] - 55.0).abs() < 1e-9, "the saved TySh follows: {saved:?}");
 }
 
@@ -448,8 +448,8 @@ fn a_missing_font_type_layer_with_a_txt2_frame_reopens_on_its_transformed_pixels
         let LayerContent::Text(t) = &mut doc.layer_mut(id).unwrap().content else { panic!() };
         let mut file = t.clone();
         file.transform = Affine::translate(-1000.0, -2000.0);
-        let tysh = photocraft_text::psd::build_tysh(&file, dpi, Some([1100.0, 1980.0, 1160.0, 2050.0])).expect("a type record");
-        t.psd_raw = Some(std::sync::Arc::new(photocraft_text::psd::set_text_index(&tysh, 0).unwrap()));
+        let tysh = snipephoto_text::psd::build_tysh(&file, dpi, Some([1100.0, 1980.0, 1160.0, 2050.0])).expect("a type record");
+        t.psd_raw = Some(std::sync::Arc::new(snipephoto_text::psd::set_text_index(&tysh, 0).unwrap()));
         let mut c = Surface::new(t.cache.as_ref().unwrap().format());
         c.fill_rect(Rect::new(20, 30, 40, 40), &[1.0, 0.0, 0.0, 1.0]);
         t.cache = Some(c);
@@ -459,16 +459,16 @@ fn a_missing_font_type_layer_with_a_txt2_frame_reopens_on_its_transformed_pixels
     })
     .unwrap();
     let reopen = |doc: &Document| {
-        let bytes = photocraft_io::export(doc, "x.psd", &photocraft_io::ExportOptions::default()).unwrap().bytes;
-        photocraft_io::import("x.psd", &bytes).unwrap().document
+        let bytes = snipephoto_io::export(doc, "x.psd", &snipephoto_io::ExportOptions::default()).unwrap().bytes;
+        snipephoto_io::import("x.psd", &bytes).unwrap().document
     };
     let text_of = |doc: &Document| {
         doc.layers.iter().find_map(|l| if let LayerContent::Text(t) = &l.content { Some((l.id, t.clone())) } else { None }).expect("a type layer")
     };
     let opened = reopen(&s.active().unwrap().doc);
     let (id, t) = text_of(&opened);
-    let raw = photocraft_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap().transform;
-    let at = |t: &photocraft_doc::TextLayer| t.transform.apply(photocraft_geom::Point::new(0.0, 0.0));
+    let raw = snipephoto_text::psd::parse_tysh(t.psd_raw.as_ref().unwrap()).unwrap().transform;
+    let at = |t: &snipephoto_doc::TextLayer| t.transform.apply(snipephoto_geom::Point::new(0.0, 0.0));
     assert!(crate::canvas_geom::keeps_own_pixels(&t), "the font is missing and the file's pixels are kept");
     assert!((at(&t).x - 100.0).abs() < 1e-6 && (at(&t).y - 50.0).abs() < 1e-6, "opened at the frame's anchor: {:?}", t.transform);
     assert_ne!(raw.m, t.transform.m, "the model transform has the frame folded in, the TySh's has not");
@@ -544,11 +544,11 @@ fn cached_gradient_fill() -> Session {
         let (fmt, canvas) = (doc.pixel_format(), doc.bounds());
         let l = doc.layer_mut(active.unwrap()).unwrap();
         let LayerContent::Fill(f) = &l.content else { panic!("a fill layer") };
-        let buf = photocraft_compose::render_fill_content(l, f, canvas, &[]);
+        let buf = snipephoto_compose::render_fill_content(l, f, canvas, &[]);
         let mut surface = Surface::new(fmt);
-        let vals: Vec<f32> = buf.px.iter().flat_map(|p| photocraft_raster::from_rgba(&fmt, *p)).collect();
+        let vals: Vec<f32> = buf.px.iter().flat_map(|p| snipephoto_raster::from_rgba(&fmt, *p)).collect();
         surface.write_region(canvas, &vals);
-        l.fill_cache = Some(photocraft_doc::FillCache { fill: f.clone(), surface });
+        l.fill_cache = Some(snipephoto_doc::FillCache { fill: f.clone(), surface });
         Ok(())
     })
     .unwrap();
@@ -561,7 +561,7 @@ fn off_from_fresh(s: &Session) -> f32 {
     let st = s.active().unwrap();
     let mut fresh: Document = (*st.doc).clone();
     fresh.layer_mut(st.active_layer.unwrap()).unwrap().fill_cache = None;
-    let (a, b) = (photocraft_compose::render(&st.doc, st.doc.bounds()).into_px(), photocraft_compose::render(&fresh, fresh.bounds()).into_px());
+    let (a, b) = (snipephoto_compose::render(&st.doc, st.doc.bounds()).into_px(), snipephoto_compose::render(&fresh, fresh.bounds()).into_px());
     a.iter().zip(&b).flat_map(|(p, q)| p.iter().zip(q).map(|(x, y)| (x - y).abs())).fold(0.0, f32::max)
 }
 
@@ -981,7 +981,7 @@ fn a_soft_shapes_frame_follows_its_path() {
     let mut s = crate::session();
     s.execute("file.new", json!({"width": 200, "height": 200})).unwrap();
     let id = s.execute("shape.create", json!({"kind": "rect", "rect": [20, 30, 60, 40], "fill": "#000000"})).unwrap()["layer"].as_u64().unwrap();
-    let id = photocraft_doc::LayerId(id);
+    let id = snipephoto_doc::LayerId(id);
     let boxes = |s: &Session| {
         let st = s.active().unwrap();
         let l = st.doc.layer(id).unwrap();
@@ -993,7 +993,7 @@ fn a_soft_shapes_frame_follows_its_path() {
     {
         let st = s.active().unwrap();
         let LayerContent::Shape(sh) = &st.doc.layer(id).unwrap().content else { panic!("a shape") };
-        let painted = photocraft_compose::bounds::content_bounds(sh.cache.as_ref().unwrap());
+        let painted = snipephoto_compose::bounds::content_bounds(sh.cache.as_ref().unwrap());
         assert_eq!(painted, st.doc.bounds(), "the soft fill renders over the whole canvas");
     }
     let soft = boxes(&s);
@@ -1023,7 +1023,7 @@ fn a_stroked_soft_shapes_frame_matches_the_hard_shapes() {
         let id = s.execute("shape.create", json!({"kind": "rect", "rect": [x, 50, 60, 40], "fill": "#000000", "stroke": stroke})).unwrap()["layer"]
             .as_u64()
             .unwrap();
-        let id = photocraft_doc::LayerId(id);
+        let id = snipephoto_doc::LayerId(id);
         let boxes = |s: &Session| {
             let st = s.active().unwrap();
             let l = st.doc.layer(id).unwrap();

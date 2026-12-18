@@ -11,9 +11,9 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 
-type H = Harness<'static, Box<PhotocraftApp>>;
+type H = Harness<'static, Box<SnipePhotoApp>>;
 
 /// The whole app on a new document, with the pointer resting over the canvas.
 fn harness() -> H {
@@ -22,10 +22,10 @@ fn harness() -> H {
 
 fn harness_with_document_size(width: u32, height: u32) -> H {
     let mut h = Harness::builder().with_size(vec2(1440.0, 900.0)).with_max_steps(64).with_step_dt(1.0 / 60.0).build_eframe(move |cc| {
-        PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
-        let mut session = photocraft_engine::Session::new();
+        SnipePhotoApp::setup_context(&cc.egui_ctx, Default::default());
+        let mut session = snipephoto_engine::Session::new();
         session.execute("file.new", json!({"width": width, "height": height})).unwrap();
-        PhotocraftApp::with_context(cc.egui_ctx.clone(), session, crate::Services::default())
+        SnipePhotoApp::with_context(cc.egui_ctx.clone(), session, crate::Services::default())
     });
     h.run_steps(8);
     let at = h.state().last_canvas_rect.center();
@@ -126,7 +126,7 @@ fn a_hover_over_the_canvas_replays_the_dock_chrome_and_the_menu_bar() {
 
 /// A hover over the canvas replays the title bar, the options bar, the status bar (its own view) and every panel body
 /// (in the columns' views, which replay whole): the panels read the modifiers, not the pointer frame
-/// (storytold/craft-libs#2812), so a pointer move runs none of them.
+/// (steve12345585/snipe-libs#2812), so a pointer move runs none of them.
 #[test]
 fn a_hover_over_the_canvas_replays_the_bars_and_the_panel_bodies() {
     let mut h = harness();

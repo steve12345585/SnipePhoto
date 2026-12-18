@@ -1,8 +1,8 @@
 //! Pins `.pcraft` serialization of `filter.cameraRaw` Smart Filters (pre-cutover baseline, #587 / #778).
 
-use photocraft_color::{BlendMode, ColorMode, SampleType};
-use photocraft_doc::{Document, Layer, LayerContent, Size, SmartContentsId, SmartFilter, SmartObject, SmartSource};
-use photocraft_geom::Affine;
+use snipephoto_color::{BlendMode, ColorMode, SampleType};
+use snipephoto_doc::{Document, Layer, LayerContent, Size, SmartContentsId, SmartFilter, SmartObject, SmartSource};
+use snipephoto_geom::Affine;
 
 #[test]
 fn pcraft_roundtrips_camera_raw_smart_filter_params() {
@@ -86,8 +86,8 @@ fn pcraft_roundtrips_camera_raw_smart_filter_params() {
     );
     doc.layers.push(smart);
 
-    let bytes = photocraft_format::save_to_bytes(&doc, &Default::default()).unwrap();
-    let back = photocraft_format::load_from_bytes(&bytes).unwrap();
+    let bytes = snipephoto_format::save_to_bytes(&doc, &Default::default()).unwrap();
+    let back = snipephoto_format::load_from_bytes(&bytes).unwrap();
     assert_eq!(back, doc);
     let LayerContent::Smart(so) = &back.layers[0].content else {
         panic!("expected SmartObject after .pcraft roundtrip");

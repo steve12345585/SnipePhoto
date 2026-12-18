@@ -1,5 +1,5 @@
 [package]
-name = "photocraft-doc"
+name = "snipephoto-doc"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,9 +8,9 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-photocraft-geom = { workspace = true }
-photocraft-color = { workspace = true }
-photocraft-raster = { workspace = true }
+snipephoto-geom = { workspace = true }
+snipephoto-color = { workspace = true }
+snipephoto-raster = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 # Plain data (the engine holds documents in a `Tracked`): the marker and its derive, without the UI.

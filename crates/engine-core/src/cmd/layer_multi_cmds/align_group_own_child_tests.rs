@@ -1,5 +1,5 @@
-use photocraft_doc::{ColorMode, Document, Layer, LayerId, PixelFormat, SampleType, Size};
-use photocraft_geom::Rect;
+use snipephoto_doc::{ColorMode, Document, Layer, LayerId, PixelFormat, SampleType, Size};
+use snipephoto_geom::Rect;
 use serde_json::json;
 
 use crate::Session;

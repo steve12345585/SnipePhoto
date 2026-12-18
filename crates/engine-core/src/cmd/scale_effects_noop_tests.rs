@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use photocraft_doc::{Effect, LayerId};
+use snipephoto_doc::{Effect, LayerId};
 
 use super::*;
 

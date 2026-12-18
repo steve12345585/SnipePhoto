@@ -21,15 +21,15 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## Changing code
 
 8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs you find. Moving code and changing behaviour SHOULD be separate PRs, so a move reviews as a move.
-9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
-10. Git dependencies SHOULD come only from storytold, with all storytold/craft-libs crates at one `rev` that is merged on storytold/craft-libs `main`; a `rev` move is its own PR.
+9. Reusable parsers, codecs, protocols and widgets SHOULD live in steve12345585/snipe-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
+10. Git dependencies SHOULD come only from storytold, with all steve12345585/snipe-libs crates at one `rev` that is merged on steve12345585/snipe-libs `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
 12. Calendar dates SHOULD use `chrono`; code SHOULD NOT hand-roll calendar or UTC math.
 13. Fix the code a lint reports; you SHOULD NOT silence it with an `allow` attribute or a lint-config edit. Non-test code SHOULD NOT panic; `unsafe`, with its `allow(unsafe_code)`, belongs only in modules `## This repository` names, each block with a `// SAFETY:` comment.
 14. Panels SHOULD change engine state only through registered commands, so the automation interface can do everything a panel does. Colours, sizes and fonts SHOULD come from theme tokens, so every theme applies. Every feature SHOULD also work without the GUI, through the automation interface.
 15. You SHOULD NOT present unsupported, partial or placeholder behaviour as success: tell the user, in the GUI and in CLI and automation results.
-16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in storytold/craft-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
-17. Workflows SHOULD call storytold/craft-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
+16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in steve12345585/Snipe-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
+17. Workflows SHOULD call steve12345585/snipe-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
 18. Agent entry points (`<app>-cli mcp`) MUST refuse to start without `--automation-read-root` and `--automation-write-root` and refuse file access outside them.
 19. An append-only progress log SHOULD get a new fragment file per change, at the path `## This repository` names, instead of editing the log, so parallel PRs don't conflict.
 20. You MUST keep secrets and personal details, except credits a person consented to, out of code, logs, fixtures and requests. You MUST report a vulnerability through the repository's private security advisory, never in public.
@@ -40,7 +40,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 23. You MUST NOT copy another product's code, assets or wording, and MUST NOT read GPL, LGPL or AGPL source. An agent that operates a proprietary app MUST only write a behaviour specification; an agent that writes code MUST NOT operate that app or read its install. Before learning from another product or adding an asset or fixture: read standards/clean-room.md.
 24. Every asset and fixture MUST be our own work or allowed by the clean-room standard, with its provenance recorded in the same change.
-25. Font files SHOULD go in storytold/craft-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
+25. Font files SHOULD go in steve12345585/snipe-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
 26. A new dependency's licence MUST be on standards/licences.md; one not on it needs a merged RFC first, so leave the dependency out until then.
 
 ## Tests
@@ -63,12 +63,12 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-PhotoCraft is a native image editor in Rust (egui/eframe on wgpu; the web build is the same code compiled to WebAssembly). Product name: PhotoCraft; crates, binaries and ids stay lowercase (`photocraft-*`). Shared components are pinned from storytold/craft-libs by git revision.
+Snipe Photo is a native image editor in Rust (egui/eframe on wgpu; the web build is the same code compiled to WebAssembly). Product name: Snipe Photo; crates, binaries and ids stay lowercase (`snipephoto-*`). Shared components are pinned from steve12345585/snipe-libs by git revision.
 
 Layout, by layer (`cargo xtask layers` checks it; register new crates in `xtask/src/layers.rs`):
 
 - `crates/geom color raster`: L0, with the standalone L0 crates `ipp raw` (no workspace dependencies). `doc`: L1. `ops paint algo text vector`: L2. `compose gpu format`: L3. `io plugins`: L4. `engine`: L5, the session and command registry. `ui-egui automation`: L6, the egui shell and MCP server. `testkit` and `oil-round-proof` are test helpers.
-- `apps/photocraft` (desktop), `apps/photocraft-cli` (headless CLI, MCP), `apps/photocraft-web`, `xtask/`.
+- `apps/snipephoto` (desktop), `apps/snipephoto-cli` (headless CLI, MCP), `apps/snipephoto-web`, `xtask/`.
 - Every action is an engine command; ids match `crates/ui-egui/src/menu_catalog.rs`, which makes the menu item live. Panels dispatch command ids.
 
 Checks for the crates you changed:
@@ -80,17 +80,17 @@ cargo xtask layers
 cargo xtask panel-commands   # ui-egui
 cargo xtask wasm             # L0-L6
 cargo xtask parity           # new commands; commit docs/parity-checklist.md
-cargo test -p photocraft-engine --test panic_hunt -- --ignored   # command sweep
+cargo test -p snipephoto-engine --test panic_hunt -- --ignored   # command sweep
 cargo xtask test-corpus      # psd, io, codecs, compose, gpu, text, format
 ```
 
 Conventions and paths:
 
 - No crate in the workspace allows `unsafe`; the workspace sets `unsafe_code = "forbid"`. Pen tablet input comes from craft-libs' `craft-tablet`, whose platform calls live in craft-libs' `craft-appkit`, `craft-win32` and `craft-wayland`. The example plug-in in `examples/plugins/` is outside the workspace and uses `unsafe` for the WebAssembly host calls. Every new crate sets `[lints] workspace = true`.
-- Parity headless column ([RFC-0052](https://github.com/storytold/craft-contrib/blob/main/rfcs/0052-headless-reach.md)): `cargo xtask parity` marks a catalog item `headless: yes` only when `photocraft_engine::commands::find` has its id, the registry `photocraft-cli` and the MCP server load. Panel toggles, workspaces and tool shortcuts that are live only in the desktop app are `no` (window). Other ids take a `no`/`partial` mark with a `window`, `os` or `engine-gap` reach from `HEADLESS` in `crates/ui-egui/src/menus/parity.rs`, or read `unknown`. Never write `yes` there; stale marks fail `headless_marks_are_current`.
-- MCP for agents: install the CLI onto `PATH` (`cargo install --path apps/photocraft-cli --locked`; `cargo build --release -p photocraft-cli` leaves it in `target/release`, not on `PATH`), then register it in your agent tool as a stdio MCP server that the tool starts as `photocraft-cli mcp --headless --automation-read-root <dir> --automation-write-root <dir>` (or the binary's absolute path), with absolute folders; file access stays inside them. Client config and flags: `docs/mcp.md`. Scripts and tests that drive a running app use `photocraft --control <port>` with `mcp --bridge` (`docs/development.md` › MCP).
-- Attribution file: `ATTRIBUTION.md`. Fonts come from storytold/craft-fonts through `CRAFT_FONTS_DIR` (`docs/development.md` > Fonts).
-- Test corpora: storytold/photocraft-corpus, fetched into `corpus/` by `cargo xtask corpus --all` at the pins in `xtask/src/corpus_pins.rs`. `cargo xtask test-corpus` runs each directory's fixed sample; `PHOTOCRAFT_FULL_SWEEP=1` runs every file (CI: samples on pull requests and main, every file nightly).
+- Parity headless column ([RFC-0052](https://github.com/storytold/craft-contrib/blob/main/rfcs/0052-headless-reach.md)): `cargo xtask parity` marks a catalog item `headless: yes` only when `snipephoto_engine::commands::find` has its id, the registry `snipephoto-cli` and the MCP server load. Panel toggles, workspaces and tool shortcuts that are live only in the desktop app are `no` (window). Other ids take a `no`/`partial` mark with a `window`, `os` or `engine-gap` reach from `HEADLESS` in `crates/ui-egui/src/menus/parity.rs`, or read `unknown`. Never write `yes` there; stale marks fail `headless_marks_are_current`.
+- MCP for agents: install the CLI onto `PATH` (`cargo install --path apps/snipephoto-cli --locked`; `cargo build --release -p snipephoto-cli` leaves it in `target/release`, not on `PATH`), then register it in your agent tool as a stdio MCP server that the tool starts as `snipephoto-cli mcp --headless --automation-read-root <dir> --automation-write-root <dir>` (or the binary's absolute path), with absolute folders; file access stays inside them. Client config and flags: `docs/mcp.md`. Scripts and tests that drive a running app use `snipephoto --control <port>` with `mcp --bridge` (`docs/development.md` › MCP).
+- Attribution file: `ATTRIBUTION.md`. Fonts come from steve12345585/snipe-fonts through `CRAFT_FONTS_DIR` (`docs/development.md` > Fonts).
+- Test corpora: storytold/photocraft-corpus, fetched into `corpus/` by `cargo xtask corpus --all` at the pins in `xtask/src/corpus_pins.rs`. `cargo xtask test-corpus` runs each directory's fixed sample; `SNIPEPHOTO_FULL_SWEEP=1` runs every file (CI: samples on pull requests and main, every file nightly).
 - Feature names are recorded in `docs/feature-names.md`.
 - Contributor credits: `docs/contributors.md`.
 - Dev log: `log/devlog.md` (local, gitignored). `plan/` is an optional local notebook.

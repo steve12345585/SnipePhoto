@@ -1,10 +1,10 @@
 //! Tests that run vector commands, moved from the engine-core `param_schema` tests: 1 test(s).
 
-use photocraft_engine::param_schema::Params;
+use snipephoto_engine::param_schema::Params;
 
-fn specs() -> &'static [photocraft_engine::commands::CommandSpec] {
-    photocraft_engine::install().unwrap();
-    photocraft_engine::commands::command_specs()
+fn specs() -> &'static [snipephoto_engine::commands::CommandSpec] {
+    snipephoto_engine::install().unwrap();
+    snipephoto_engine::commands::command_specs()
 }
 
 /// The registry docs written in another notation (unquoted keys): not checked for unknown keys

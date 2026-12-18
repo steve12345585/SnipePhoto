@@ -1,13 +1,18 @@
-PhotoCraft app icon (photocraft.svg, photocraft-small.svg and every file derived from them in
-this directory: photocraft-1024.png, photocraft.icns, photocraft.ico, hicolor/).
+Snipe Photo app icon (snipephoto.svg, snipephoto-small.svg and every file derived from them in
+this directory: snipephoto-1024.png, snipephoto-macos-512.png, snipephoto.icns, snipephoto.ico,
+hicolor/).
 
-Original artwork made for this project by the project owner: an engraving-style drawing created
-in ArtCraft, then vectorised. No third-party material. Licensed like the rest of PhotoCraft,
-under either of
+Original artwork made for the Snipe suite by the project owner: a metallic "SP" monogram with
+the Snipe scope emblem, supplied as a raster master and packaged into the icon formats here.
+No third-party material. Licensed like the rest of Snipe Photo, under either of
 
   * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
   * MIT license (https://opensource.org/licenses/MIT)
 
 at your option.
+
+The nightly derivatives in this directory (snipephoto-nightly-*) still carry the pre-rebrand
+engraved-fox artwork pending a re-render against the new masters; the original PhotoCraft
+fox artwork was made for the upstream project by its owner and is licensed the same way.
 
 Regenerate the derived files with packaging/icons.sh.

@@ -1,5 +1,5 @@
-use photocraft_doc::{LayerId, SliceOrigin};
-use photocraft_engine::Session;
+use snipephoto_doc::{LayerId, SliceOrigin};
+use snipephoto_engine::Session;
 use serde_json::json;
 
 fn art() -> (Session, LayerId) {

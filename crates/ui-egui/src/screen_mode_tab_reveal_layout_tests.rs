@@ -9,22 +9,22 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use serde_json::{Value, json};
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::control::{ControlRequest, Reply, handle};
 use crate::theme::AppTheme;
 
-type AppHarness = Harness<'static, Box<PhotocraftApp>>;
+type AppHarness = Harness<'static, Box<SnipePhotoApp>>;
 
 const WINDOW: egui::Vec2 = egui::vec2(1440.0, 900.0);
 
 /// The real app window with one document, every panel on.
 fn app_window() -> AppHarness {
-    let mut s = photocraft_engine::Session::new();
+    let mut s = snipephoto_engine::Session::new();
     s.execute("file.new", json!({"width": 400, "height": 300, "name": "reveal layout.png"})).unwrap();
     let theme = AppTheme::pro();
     let mut h = Harness::builder().with_size(WINDOW).with_max_steps(64).build_eframe(move |cc| {
-        PhotocraftApp::setup_context(&cc.egui_ctx, theme.clone());
-        let mut app = PhotocraftApp::with_context(cc.egui_ctx.clone(), s, crate::Services::default());
+        SnipePhotoApp::setup_context(&cc.egui_ctx, theme.clone());
+        let mut app = SnipePhotoApp::with_context(cc.egui_ctx.clone(), s, crate::Services::default());
         app.save_theme(&theme).unwrap();
         app
     });
@@ -96,7 +96,7 @@ fn tab_in_full_screen_puts_the_toolbar_and_the_dock_below_the_options_bar() {
 fn the_edge_reveals_in_full_screen_keep_the_toolbar_and_the_dock_clear_of_the_bars() {
     let mut h = app_window();
     full_screen(&mut h);
-    // Today an open contextual task bar holds the edge reveal back (storytold/craft-libs#5777 lets only a modal do
+    // Today an open contextual task bar holds the edge reveal back (steve12345585/snipe-libs#5777 lets only a modal do
     // that); this test is about where the revealed panels go, so the bar is off.
     request(&mut h, "ui.set", json!({"panels": {"context_task_bar": false}}));
     h.run_steps(2);

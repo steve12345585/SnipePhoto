@@ -3,9 +3,9 @@
 //! RGB Spread distance, rather than profiling CMYK to sRGB. RGB, Grayscale, Lab and CMYK 16-bit
 //! documents keep today's behaviour.
 
-use photocraft_color::{Color, ColorMode, SampleType};
-use photocraft_doc::{Document, Size};
-use photocraft_geom::Rect;
+use snipephoto_color::{Color, ColorMode, SampleType};
+use snipephoto_doc::{Document, Size};
+use snipephoto_geom::Rect;
 use serde_json::json;
 
 use crate::Session;

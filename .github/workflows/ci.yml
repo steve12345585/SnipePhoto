@@ -2,7 +2,7 @@ name: CI
 
 # Quality gates for every push to main and every pull request. The Linux and Windows tests run
 # through the suite's shared gate workflow in craft-common-actions (`cargo xtask ci`, split over the
-# gate's jobs); the test variant, web and fuzz jobs are PhotoCraft's own. Every night
+# gate's jobs); the test variant, web and fuzz jobs are Snipe Photo's own. Every night
 # the Linux gate alone runs a cold build: the safety net for the workspace crates it keeps between
 # runs (`cache-workspace-crates`), and a fresh start for that cache entry.
 on:
@@ -58,13 +58,13 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
-  # Every case of the long test sweeps and every corpus file (photocraft-testkit `full_sweep`): the
+  # Every case of the long test sweeps and every corpus file (snipephoto-testkit `full_sweep`): the
   # nightly run and manual runs with `full_sweep`. Other runs take a sweep part and the corpus samples.
-  PHOTOCRAFT_FULL_SWEEP: ${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
+  SNIPEPHOTO_FULL_SWEEP: ${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
   # No test or fuzz run may print a page: the engine refuses to spool, and if something ever
   # bypasses that, lp fails loudly on a printer that does not exist.
-  PHOTOCRAFT_NO_PRINT: "1"
-  LPDEST: photocraft-no-such-printer
+  SNIPEPHOTO_NO_PRINT: "1"
+  LPDEST: snipephoto-no-such-printer
 
 # A newer push to a PR branch cancels its older run. Every push to main gets a run of its own that
 # is never cancelled, so each state of main is checked to the end. Adding any label but `full-ci`
@@ -78,19 +78,19 @@ jobs:
   git-sources:
     if: github.event_name != 'schedule' && (github.event.action != 'labeled' || github.event.label.name == 'full-ci')
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/git-sources.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/git-sources.yml@main
 
   # Whether the Windows legs and the web build run. main, manual runs and PRs labelled `full-ci`
   # get both. Other PRs get Windows when they touch code whose behaviour differs by platform: the
   # app shell, UI, text and fonts, GPU, pen input, native saves, build scripts or the lockfile.
   # Format changes must exercise the Windows-only publication barriers (#8034). macOS is tested
-  # only by release.yml. `windows_gpu`: whether those Windows legs run photocraft-gpu's tests, which
+  # only by release.yml. `windows_gpu`: whether those Windows legs run snipephoto-gpu's tests, which
   # render on WARP, the CPU Direct3D 12 rasterizer, and took half of the integration leg's test time.
   # Pull requests run them only when they change the GPU crate, a workspace crate it builds on, any
   # package manifest, or a file outside the workspace packages other than documentation
   # (scripts/ci-windows-gpu-tests.py, #15247); the Linux gate runs them on every pull request, and main runs them on Windows too.
   # `linux_skip`: the packages the Linux gate leaves out of its test build because nothing a pull request changes
-  # reaches them (same rule, every package but photocraft-gpu); empty on main, the nightly run and `full-ci`.
+  # reaches them (same rule, every package but snipephoto-gpu); empty on main, the nightly run and `full-ci`.
   # `windows_skip`: the platform-neutral packages whose Windows tests a pull request skips because nothing it
   # changes reaches them (same script); empty on main and `full-ci`.
   platforms:
@@ -133,7 +133,7 @@ jobs:
           # packages changed: the web app and its packaging, crate sources and manifests (the web
           # build compiles nearly every crate), the workspace manifests, the craft-i18n pin and this
           # workflow.
-          if git diff --name-only "$BASE" HEAD | grep -Eq '^(apps/photocraft-web(-boot)?/|packaging/web/|packaging/env\.sh$|crates/[^/]+/(src/|Cargo\.toml$|build\.rs$)|Cargo\.(toml|lock)$|craft-i18n\.rev$|rust-toolchain(\.toml)?$|\.github/workflows/ci\.yml$)'; then
+          if git diff --name-only "$BASE" HEAD | grep -Eq '^(apps/snipephoto-web(-boot)?/|packaging/web/|packaging/env\.sh$|crates/[^/]+/(src/|Cargo\.toml$|build\.rs$)|Cargo\.(toml|lock)$|craft-i18n\.rev$|rust-toolchain(\.toml)?$|\.github/workflows/ci\.yml$)'; then
             echo "web=true" >> "$GITHUB_OUTPUT"
           else
             echo "web=false" >> "$GITHUB_OUTPUT"
@@ -146,7 +146,7 @@ jobs:
           gpu=$(python3 scripts/ci-windows-gpu-tests.py "$BASE")
           echo "windows_gpu=$gpu" >> "$GITHUB_OUTPUT"
           if [ "$gpu" = false ]; then
-            echo "::notice::photocraft-gpu's tests are skipped on Windows: this pull request changes nothing they are built from (the Linux gate still runs them)."
+            echo "::notice::snipephoto-gpu's tests are skipped on Windows: this pull request changes nothing they are built from (the Linux gate still runs them)."
           fi
           linux_skip=$(python3 scripts/ci-windows-gpu-tests.py --skip-linux "$BASE")
           echo "linux_skip=$linux_skip" >> "$GITHUB_OUTPUT"
@@ -180,9 +180,9 @@ jobs:
     needs: platforms
     if: ${{ !cancelled() && (github.event.action != 'labeled' || github.event.label.name == 'full-ci') }}
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/gate.yml@main
     with:
-      os: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["artcraft-k8s-main"]' || '["ubuntu-24.04"]' }}
+      os: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && '["snipe-k8s-main"]' || '["ubuntu-24.04"]' }}
       # On the cluster runners sccache uses the shared cluster cache, which main runs fill for
       # every app; PR runs on hosted runners can't reach it, so they leave it off.
       sccache: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
@@ -201,20 +201,20 @@ jobs:
       dev-debug: "0"
       cache-version: v2
       env: |
-        PHOTOCRAFT_FULL_SWEEP=${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
-        PHOTOCRAFT_NO_PRINT=1
-        LPDEST=photocraft-no-such-printer
+        SNIPEPHOTO_FULL_SWEEP=${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
+        SNIPEPHOTO_NO_PRINT=1
+        LPDEST=snipephoto-no-such-printer
         CARGO_PROFILE_TEST_STRIP=symbols
-        PHOTOCRAFT_CI_EXCLUDE=${{ needs.platforms.outputs.linux_skip }}
-        PHOTOCRAFT_CORPUS_TESTS=1
+        SNIPEPHOTO_CI_EXCLUDE=${{ needs.platforms.outputs.linux_skip }}
+        SNIPEPHOTO_CORPUS_TESTS=1
         RAYON_NUM_THREADS=4
       timeout-minutes: 100
       cache-workspace-crates: true
       # These three depend on nearly the whole workspace, so nearly every change rebuilds their
       # test executables anyway: of 192 merged PRs that touched Rust code, at most 1 could have
       # reused them. Leaving them out of the saved entry takes it from about 2.9 to 2.4 GB
-      # compressed (storytold/craft-common-actions#509). Their libraries stay.
-      cache-drop-executables: photocraft-ui-egui photocraft photocraft-web
+      # compressed (steve12345585/snipe-common-actions#509). Their libraries stay.
+      cache-drop-executables: snipephoto-ui-egui snipephoto snipephoto-web
       lint-cache: false
       cold-build: ${{ github.event_name == 'schedule' }}
       # fmt, egui-fork, clippy, layers, panel-commands, scorecard, the wasm32 check and the
@@ -235,7 +235,7 @@ jobs:
   # the tests ~1.75x slower than Linux: ~55 min on one runner, ~9 min per shard. A seventh shard
   # would not shorten the slowest one while its slowest test alone takes ~9.6 min (the
   # shortcut-dispatch UI test). The browser apps are wasm targets, so their native tests are left
-  # out; pull requests also leave out photocraft-gpu and the platform-neutral packages nothing they
+  # out; pull requests also leave out snipephoto-gpu and the platform-neutral packages nothing they
   # change reaches (`windows_gpu`, `windows_skip`). The build keeps the compiled workspace crates
   # between runs (`cache-workspace-crates`), as on Linux: a main run rebuilds only the crates its
   # changes reach instead of all 31, and a pull request restores main's entry. The entry is about
@@ -245,7 +245,7 @@ jobs:
     needs: platforms
     if: needs.platforms.outputs.windows == 'true'
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/gate.yml@main
     with:
       os: '["windows-latest"]'
       # Clippy restores a dependency entry of its own (`lint`), so it checks only the workspace
@@ -269,13 +269,13 @@ jobs:
       # identical-code folding and PDBs; the link arguments in build.rs (/DELAYLOAD, delayimp.lib)
       # are lld-link options too.
       env: |
-        PHOTOCRAFT_FULL_SWEEP=${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
-        PHOTOCRAFT_NO_PRINT=1
-        LPDEST=photocraft-no-such-printer
+        SNIPEPHOTO_FULL_SWEEP=${{ (inputs.full_sweep || github.event_name == 'schedule') && '1' || '0' }}
+        SNIPEPHOTO_NO_PRINT=1
+        LPDEST=snipephoto-no-such-printer
         CARGO_TARGET_DIR=D:\t
         CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER=rust-lld
         CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS=-Clink-arg=/OPT:NOICF -Clink-arg=/DEBUG:NONE
-        PHOTOCRAFT_CI_EXCLUDE=photocraft-web photocraft-web-boot ${{ needs.platforms.outputs.windows_gpu == 'false' && 'photocraft-gpu' || '' }} ${{ needs.platforms.outputs.windows_skip }}
+        SNIPEPHOTO_CI_EXCLUDE=snipephoto-web snipephoto-web-boot ${{ needs.platforms.outputs.windows_gpu == 'false' && 'snipephoto-gpu' || '' }} ${{ needs.platforms.outputs.windows_skip }}
       timeout-minutes: 100
       lint-command: cargo xtask-gate clippy
       archive-command: cargo xtask-gate archive
@@ -308,7 +308,7 @@ jobs:
         with:
           egress-policy: audit
       - name: Prune replaced cache entries
-        uses: storytold/craft-common-actions/actions/cache-prune@main
+        uses: steve12345585/snipe-common-actions/actions/cache-prune@main
         continue-on-error: true
         with:
           watch: true
@@ -347,7 +347,7 @@ jobs:
   # push to main they wait for the turn and skip when a newer commit supersedes the run. Other
   # events skip the turn, so those jobs run as before.
   turn:
-    uses: storytold/craft-common-actions/.github/workflows/main-ci-turn.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/main-ci-turn.yml@main
 
   # The same codecs without the optional decoder: HEIC must stay a clear "not in this build" error
   # for distributors who leave it out. Runs beside the gate and restores the gate's newest rolling
@@ -360,7 +360,7 @@ jobs:
     timeout-minutes: 60
     name: test (without heif)
     # The gate's runner: its cache entry is keyed on the OS.
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-24.04' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-24.04' }}
     env:
       # The gate sets these; rust-cache hashes CARGO_* and RUST* variables into its key.
       CARGO_INCREMENTAL: 0
@@ -380,17 +380,17 @@ jobs:
       # The translations at the commit in craft-i18n.rev, as the gate and release.yml embed them
       # (sets CRAFT_I18N_DIR and CRAFT_I18N_REQUIRED=1).
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: steve12345585/snipe-common-actions/actions/checkout-craft-i18n@main
 
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: steve12345585/snipe-common-actions/actions/install-apt-packages@main
         with:
           packages: >-
             libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
             libgtk-3-dev
 
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -400,7 +400,7 @@ jobs:
       # The gate's own key (the shared action computes it), restore only. The toolchain action
       # exports CARGO_HOME, which the gate's legs do not have; align-environment leaves it out of
       # the cache paths.
-      - uses: storytold/craft-common-actions/actions/rust-cache@main
+      - uses: steve12345585/snipe-common-actions/actions/rust-cache@main
         with:
           cache-version: v2
           job: gate
@@ -412,14 +412,14 @@ jobs:
           tool: cargo-nextest@0.9.150
 
       - name: Test without heif
-        run: cargo nextest run -p photocraft-io --locked --profile ci
+        run: cargo nextest run -p snipephoto-io --locked --profile ci
   web:
     timeout-minutes: 60
     name: web build and wasm size gate
     # PRs run it only when web-relevant files change (see `platforms`); main always does.
     needs: [platforms, turn]
     if: ${{ !cancelled() && needs.turn.result != 'cancelled' && needs.turn.outputs.run != 'false' && needs.platforms.outputs.web == 'true' }}
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     env:
       # Match release.yml so PR results reflect what would actually ship.
       TRUNK_VERSION: 0.21.14
@@ -435,23 +435,23 @@ jobs:
       # The translations at the commit in craft-i18n.rev, as the gate and release.yml embed them
       # (sets CRAFT_I18N_DIR and CRAFT_I18N_REQUIRED=1).
       - name: Check out craft-i18n
-        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+        uses: steve12345585/snipe-common-actions/actions/checkout-craft-i18n@main
 
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
           targets: ${{ steps.rust.outputs.targets }}
           components: ${{ steps.rust.outputs.components }}
-      - uses: storytold/craft-common-actions/actions/rust-cache@main
+      - uses: steve12345585/snipe-common-actions/actions/rust-cache@main
         with:
           cache-version: v2
           save-if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
           align-environment: "true"
       # Checksum-verified, as in release.yml's web build.
       - name: Install trunk
-        uses: storytold/craft-common-actions/actions/install-trunk@main
+        uses: steve12345585/snipe-common-actions/actions/install-trunk@main
         with:
           trunk-version: ${{ env.TRUNK_VERSION }}
       # package.sh runs Trunk's release builds, validates relative URLs, cuts the wasm into
@@ -460,7 +460,7 @@ jobs:
         env:
           # Pull requests skip wasm-opt --converge (minutes slower); main keeps it, so the size
           # gate on a PR measures a slightly larger wasm than main produces.
-          PHOTOCRAFT_WEB_WASM_OPT_CONVERGE: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+          SNIPEPHOTO_WEB_WASM_OPT_CONVERGE: ${{ github.event_name == 'pull_request' && '0' || '1' }}
         run: packaging/web/package.sh
       - name: Report wasm size
         if: success()
@@ -486,7 +486,7 @@ jobs:
     name: fuzz (${{ matrix.target.crate }}/${{ matrix.target.name }})
     # Placeholder: manual trigger only until a nightly schedule is enabled.
     if: github.event_name == 'workflow_dispatch' && inputs.fuzz
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     env:
       # cargo-fuzz needs nightly; the checkout's rust-toolchain.toml would pick the pinned release.
       RUSTUP_TOOLCHAIN: nightly
@@ -543,7 +543,7 @@ jobs:
 
   color-range-performance:
     if: inputs.color_range == true
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     timeout-minutes: 45
     env:
       RAYON_NUM_THREADS: "4"
@@ -556,13 +556,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: steve12345585/snipe-common-actions/actions/install-apt-packages@main
         with:
           packages: >-
             libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
             libgtk-3-dev
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -571,7 +571,7 @@ jobs:
       - name: Compare exact outputs and release timings on 24 MP
         run: |
           set -o pipefail
-          cargo test --release -p photocraft-engine-core --lib color_range_release_comparison -- --ignored --nocapture | tee color-range-perf.txt
+          cargo test --release -p snipephoto-engine-core --lib color_range_release_comparison -- --ignored --nocapture | tee color-range-perf.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -580,7 +580,7 @@ jobs:
 
   selection-morphology:
     if: inputs.selection_morphology == true
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     timeout-minutes: 45
     env:
       RAYON_NUM_THREADS: "4"
@@ -593,13 +593,13 @@ jobs:
         with:
           persist-credentials: false
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: steve12345585/snipe-common-actions/actions/install-apt-packages@main
         with:
           packages: >-
             libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
             libgtk-3-dev
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -608,11 +608,11 @@ jobs:
       - name: Compare exact outputs and release timings on 36 MP
         run: |
           set -o pipefail
-          cargo run --release -p photocraft-algo --example bench_selection_morphology | tee selection-morphology-perf.txt
+          cargo run --release -p snipephoto-algo --example bench_selection_morphology | tee selection-morphology-perf.txt
       - name: Compare cropped command reads and writeback on 36 MP
         run: |
           set -o pipefail
-          cargo test --release -p photocraft-engine-core --lib sparse_modify_release_comparison -- --ignored --nocapture | tee -a selection-morphology-perf.txt
+          cargo test --release -p snipephoto-engine-core --lib sparse_modify_release_comparison -- --ignored --nocapture | tee -a selection-morphology-perf.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -635,7 +635,7 @@ jobs:
         with:
           persist-credentials: false
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -659,7 +659,7 @@ jobs:
 
   selection-combining:
     if: inputs.selection_combining == true
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     timeout-minutes: 30
     env:
       RAYON_NUM_THREADS: "4"
@@ -672,7 +672,7 @@ jobs:
         with:
           persist-credentials: false
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -681,7 +681,7 @@ jobs:
       - name: Compare exact outputs and release timings on 36 MP
         run: |
           set -o pipefail
-          cargo test --release -p photocraft-algo --lib gray8_combining_release_comparison -- --ignored --nocapture | tee selection-combining-perf.txt
+          cargo test --release -p snipephoto-algo --lib gray8_combining_release_comparison -- --ignored --nocapture | tee selection-combining-perf.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -690,7 +690,7 @@ jobs:
 
   brush-tip:
     if: inputs.brush_tip == true
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-24.04' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-24.04' }}
     timeout-minutes: 30
     env:
       RAYON_NUM_THREADS: "4"
@@ -709,7 +709,7 @@ jobs:
           ref: ${{ inputs.brush_tip_base }}
           path: before
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
@@ -718,8 +718,8 @@ jobs:
       - name: Build the same benchmark against both versions
         run: |
           cp after/crates/paint/examples/big_dab_bench.rs before/crates/paint/examples/big_dab_bench.rs
-          cargo build --release --locked --manifest-path before/Cargo.toml -p photocraft-paint --example big_dab_bench
-          cargo build --release --locked --manifest-path after/Cargo.toml -p photocraft-paint --example big_dab_bench
+          cargo build --release --locked --manifest-path before/Cargo.toml -p snipephoto-paint --example big_dab_bench
+          cargo build --release --locked --manifest-path after/Cargo.toml -p snipephoto-paint --example big_dab_bench
       - name: Compare round and transformed tips on 24 MP
         run: |
           set -o pipefail
@@ -738,7 +738,7 @@ jobs:
           path: brush-tip.txt
   dry-mixer:
     if: inputs.dry_mixer == true
-    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'artcraft-k8s-main' || 'ubuntu-latest' }}
+    runs-on: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'snipe-k8s-main' || 'ubuntu-latest' }}
     timeout-minutes: 90
     env:
       RAYON_NUM_THREADS: "4"
@@ -756,22 +756,22 @@ jobs:
       - name: Pin baseline to the merge base with origin/main
         id: baseline
         run: |
-          git remote add upstream https://github.com/storytold/photocraft.git
+          git remote add upstream https://github.com/steve12345585/SnipePhoto.git
           git fetch --no-tags upstream main
           base=$(git merge-base HEAD upstream/main)
           echo "sha=$base" >> "$GITHUB_OUTPUT"
-          git worktree add --detach "$RUNNER_TEMP/photocraft-baseline" "$base"
-          mkdir -p "$RUNNER_TEMP/photocraft-baseline/crates/engine/examples"
-          cp crates/engine/examples/bench_dry_mixer.rs "$RUNNER_TEMP/photocraft-baseline/crates/engine/examples/bench_dry_mixer.rs"
+          git worktree add --detach "$RUNNER_TEMP/snipephoto-baseline" "$base"
+          mkdir -p "$RUNNER_TEMP/snipephoto-baseline/crates/engine/examples"
+          cp crates/engine/examples/bench_dry_mixer.rs "$RUNNER_TEMP/snipephoto-baseline/crates/engine/examples/bench_dry_mixer.rs"
       - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+        uses: steve12345585/snipe-common-actions/actions/rust-channel@main
       - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
         with:
           toolchain: ${{ steps.rust.outputs.toolchain }}
           targets: ${{ steps.rust.outputs.targets }}
           components: ${{ steps.rust.outputs.components }}
       - name: Install Linux build dependencies
-        uses: storytold/craft-common-actions/actions/install-apt-packages@main
+        uses: steve12345585/snipe-common-actions/actions/install-apt-packages@main
         with:
           packages: >-
             libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev
@@ -781,8 +781,8 @@ jobs:
           set -o pipefail
           echo "baseline=${{ steps.baseline.outputs.sha }}" | tee dry-mixer-perf.txt
           echo "candidate=${GITHUB_SHA}" | tee -a dry-mixer-perf.txt
-          CARGO_TARGET_DIR="$RUNNER_TEMP/target-baseline" cargo run --release --manifest-path "$RUNNER_TEMP/photocraft-baseline/Cargo.toml" -p photocraft-engine --example bench_dry_mixer | tee baseline-mixer.txt
-          CARGO_TARGET_DIR="$RUNNER_TEMP/target-candidate" cargo run --release -p photocraft-engine --example bench_dry_mixer | tee candidate-mixer.txt
+          CARGO_TARGET_DIR="$RUNNER_TEMP/target-baseline" cargo run --release --manifest-path "$RUNNER_TEMP/snipephoto-baseline/Cargo.toml" -p snipephoto-engine --example bench_dry_mixer | tee baseline-mixer.txt
+          CARGO_TARGET_DIR="$RUNNER_TEMP/target-candidate" cargo run --release -p snipephoto-engine --example bench_dry_mixer | tee candidate-mixer.txt
           cat baseline-mixer.txt candidate-mixer.txt >> dry-mixer-perf.txt
           python3 - <<'PY'
           import re

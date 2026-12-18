@@ -1,9 +1,9 @@
 //! Filters refuse a pixel-locked (or fully locked) layer and leave it unchanged, as painting
 //! does (#1102).
 
-use photocraft_doc::LayerId;
-use photocraft_engine::Session;
-use photocraft_geom::Rect;
+use snipephoto_doc::LayerId;
+use snipephoto_engine::Session;
+use snipephoto_geom::Rect;
 use serde_json::json;
 
 fn layered() -> Session {

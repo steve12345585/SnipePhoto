@@ -2,9 +2,9 @@
 //! round trip; manifests written before the field existed load as a mixer without them
 //! (`cmyk: None`), as `#[serde(default)]` promises.
 
-use photocraft_color::{ColorMode, SampleType};
-use photocraft_doc::{Adjustment, Document, Layer, LayerContent, Size};
-use photocraft_format::*;
+use snipephoto_color::{ColorMode, SampleType};
+use snipephoto_doc::{Adjustment, Document, Layer, LayerContent, Size};
+use snipephoto_format::*;
 
 /// The first layer's adjustment, if the first layer is an adjustment layer.
 fn adjustment_of(d: &Document) -> Option<&Adjustment> {

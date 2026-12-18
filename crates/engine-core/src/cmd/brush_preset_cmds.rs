@@ -15,7 +15,7 @@
 //! another group becomes the user's preset (built-ins are regenerated with their own group).
 
 use crate::preset_store::PresetStoreExt;
-use photocraft_paint::BrushPreset;
+use snipephoto_paint::BrushPreset;
 use serde_json::{Value, json};
 
 use crate::commands::CommandSpec;

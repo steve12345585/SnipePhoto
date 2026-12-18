@@ -3,14 +3,14 @@ use egui::accesskit::{Role, Toggled};
 use egui::{Event, Modifiers, PointerButton, Pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
-use photocraft_doc::text::{AntiAlias, Orientation, TextShape};
-use photocraft_doc::{LayerContent, TextLayer};
+use snipephoto_doc::text::{AntiAlias, Orientation, TextShape};
+use snipephoto_doc::{LayerContent, TextLayer};
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::layers_panel_nodes::{click, layer_id, name_point};
 
-type AppHarness = Harness<'static, Box<PhotocraftApp>>;
+type AppHarness = Harness<'static, Box<SnipePhotoApp>>;
 
 const TARGET: &str = "Type target";
 const OTHER: &str = "Other type";
@@ -23,7 +23,7 @@ const PARAGRAPH: &str = "Convert to Paragraph Text";
 const WARP: &str = "Warp Text…";
 
 fn harness() -> AppHarness {
-    let mut session = photocraft_engine::Session::new();
+    let mut session = snipephoto_engine::Session::new();
     session.execute("file.new", json!({"width": 140, "height": 100})).unwrap();
     session.execute("layer.new.layer", json!({"name": PIXEL})).unwrap();
     session.execute("type.create", json!({"name": TARGET, "text": "First", "x": 10, "y": 20, "orientation": "vertical"})).unwrap();
@@ -31,8 +31,8 @@ fn harness() -> AppHarness {
     session.execute("type.warpText", json!({"style": "flag", "bend": 15})).unwrap();
     session.execute("type.create", json!({"name": OTHER, "text": "Second", "x": 70, "y": 20})).unwrap();
     let mut h = Harness::builder().with_size(vec2(1440.0, 1200.0)).with_max_steps(64).build_eframe(move |cc| {
-        PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
-        PhotocraftApp::with_context(cc.egui_ctx.clone(), session, crate::Services::default())
+        SnipePhotoApp::setup_context(&cc.egui_ctx, Default::default());
+        SnipePhotoApp::with_context(cc.egui_ctx.clone(), session, crate::Services::default())
     });
     h.run_steps(8);
     h

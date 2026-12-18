@@ -34,8 +34,8 @@ pub mod sky;
 pub mod slic;
 pub mod subject;
 
-use photocraft_geom::Rect;
-use photocraft_raster::{Cancelled, Interrupt, Surface};
+use snipephoto_geom::Rect;
+use snipephoto_raster::{Cancelled, Interrupt, Surface};
 
 pub use crate::selection::Region;
 use gmm::Gmm;

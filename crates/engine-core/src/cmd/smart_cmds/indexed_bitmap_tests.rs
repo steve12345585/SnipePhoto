@@ -1,6 +1,6 @@
 use super::{ColorMode, Document, Layer, LayerContent, SO, SampleType, Session, SmartObject, SmartSource, specs};
-use photocraft_color::Color;
-use photocraft_geom::{Affine, Size};
+use snipephoto_color::Color;
+use snipephoto_geom::{Affine, Size};
 use serde_json::{Value, json};
 use std::sync::Arc;
 

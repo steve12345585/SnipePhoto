@@ -1,5 +1,5 @@
-use photocraft_doc::TextLayer;
-use photocraft_doc::text::{CharStyle, Digits, TextRun};
+use snipephoto_doc::TextLayer;
+use snipephoto_doc::text::{CharStyle, Digits, TextRun};
 
 use crate::TextEngine;
 use crate::digits::{Context, styled};

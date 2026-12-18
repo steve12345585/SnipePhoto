@@ -1,5 +1,5 @@
 //! Curve presets: the Curves dialog's gear menu (Save Preset…, Load Preset…, separator, Delete
-//! Current Preset — photocraft #14379).
+//! Current Preset — snipephoto #14379).
 //!
 //! A preset is a name plus the curves in the form [`image.adjustments.curves`] already takes
 //! (`points`, the channel keys `red`/`green`/`blue`, `cyan`/`magenta`/`yellow`/`black` or
@@ -26,9 +26,9 @@ use super::{PresetsExt, always, bad, presets_changed};
 use crate::adjust_params;
 use crate::commands::CommandSpec;
 use crate::{EngineError, Result, Session};
-use photocraft_doc::adjust::ToneSpace;
+use snipephoto_doc::adjust::ToneSpace;
 
-/// The extension of PhotoCraft's curve preset file.
+/// The extension of Snipe Photo's curve preset file.
 pub const EXT: &str = "pcrv";
 /// The file format this reads and writes.
 const VERSION: u32 = 1;
@@ -119,7 +119,7 @@ fn normalized(curves: &Value) -> Result<Value> {
         return Err(EngineError::BadParams { cmd: "curve preset".into(), msg: "`curves` must name at least one curve".into() });
     }
     named_space(curves)?;
-    let parsed = adjust_params::from_params("curves", curves, None, photocraft_doc::ColorMode::Rgb)?;
+    let parsed = adjust_params::from_params("curves", curves, None, snipephoto_doc::ColorMode::Rgb)?;
     Ok(adjust_params::to_params(&parsed))
 }
 
@@ -181,7 +181,7 @@ fn moves_composite(curves: &Value) -> bool {
     if curves.get("pencil").and_then(Value::as_bool).unwrap_or(false) {
         return false;
     }
-    let Ok(plain) = adjust_params::default_for("curves", photocraft_doc::ColorMode::Rgb) else {
+    let Ok(plain) = adjust_params::default_for("curves", snipephoto_doc::ColorMode::Rgb) else {
         return false;
     };
     match (curves.get("points"), adjust_params::to_params(&plain).get("points")) {
@@ -192,11 +192,11 @@ fn moves_composite(curves: &Value) -> bool {
 }
 
 /// The colour mode whose Curves dialog works in `space`.
-fn space_mode(space: ToneSpace) -> photocraft_doc::ColorMode {
+fn space_mode(space: ToneSpace) -> snipephoto_doc::ColorMode {
     match space {
-        ToneSpace::Rgb => photocraft_doc::ColorMode::Rgb,
-        ToneSpace::Cmyk => photocraft_doc::ColorMode::Cmyk,
-        ToneSpace::Lab => photocraft_doc::ColorMode::Lab,
+        ToneSpace::Rgb => snipephoto_doc::ColorMode::Rgb,
+        ToneSpace::Cmyk => snipephoto_doc::ColorMode::Cmyk,
+        ToneSpace::Lab => snipephoto_doc::ColorMode::Lab,
     }
 }
 
@@ -489,7 +489,7 @@ fn save(s: &mut Session, p: &Value) -> Result<Value> {
     let mut out = json!({"name": name, "count": s.presets().curves_presets.len()});
     match path {
         Some(path) => out["path"] = json!(path),
-        None => out["data"] = json!(photocraft_paint::tile::b64_encode(&bytes)),
+        None => out["data"] = json!(snipephoto_paint::tile::b64_encode(&bytes)),
     }
     if record {
         select(s, preset);

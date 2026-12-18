@@ -1,4 +1,4 @@
-use photocraft_geom::Point;
+use snipephoto_geom::Point;
 
 use super::*;
 

@@ -1,7 +1,7 @@
-use photocraft_algo::paint::{FillMode, GradientShape, paint_gradient};
-use photocraft_color::BlendMode;
-use photocraft_geom::Rect;
-use photocraft_raster::{Surface, from_rgba};
+use snipephoto_algo::paint::{FillMode, GradientShape, paint_gradient};
+use snipephoto_color::BlendMode;
+use snipephoto_geom::Rect;
+use snipephoto_raster::{Surface, from_rgba};
 use serde_json::json;
 
 use crate::Session;

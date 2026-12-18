@@ -4,19 +4,19 @@ use craft::ui::shell::ScreenMode;
 use egui::{Key, Modifiers};
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::shortcut_dispatch::tests::{app_harness, tap};
 
 /// Space+F steps the pasteboard colour forward and ⇧Space+F back, round and round; F alone is
 /// still Cycle Screen Mode.
 #[test]
 fn space_f_cycles_the_canvas_colour() {
-    use photocraft_engine::prefs::CanvasColor;
-    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
+    use snipephoto_engine::prefs::CanvasColor;
+    let mut app = SnipePhotoApp::new(snipephoto_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({"width": 20, "height": 10})).unwrap();
     let mut h = app_harness(app);
-    let color = |h: &egui_kittest::Harness<'_, Box<PhotocraftApp>>| h.state().session.prefs().interface.canvas_color;
-    let space = |h: &mut egui_kittest::Harness<'_, Box<PhotocraftApp>>, pressed| {
+    let color = |h: &egui_kittest::Harness<'_, Box<SnipePhotoApp>>| h.state().session.prefs().interface.canvas_color;
+    let space = |h: &mut egui_kittest::Harness<'_, Box<SnipePhotoApp>>, pressed| {
         h.event(egui::Event::Key { key: Key::Space, physical_key: None, pressed, repeat: false, modifiers: Modifiers::NONE });
         h.run_steps(3);
     };

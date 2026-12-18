@@ -6,11 +6,11 @@
 //! boundary for half of all pattern names.
 
 use craft_psd::PsdFile;
-use photocraft_color::{ColorMode, PixelFormat, SampleType};
-use photocraft_doc::{Adjustment, Document, Fill, Layer, LayerContent, Pattern};
-use photocraft_geom::{Rect, Size};
-use photocraft_io::*;
-use photocraft_raster::Surface;
+use snipephoto_color::{ColorMode, PixelFormat, SampleType};
+use snipephoto_doc::{Adjustment, Document, Fill, Layer, LayerContent, Pattern};
+use snipephoto_geom::{Rect, Size};
+use snipephoto_io::*;
+use snipephoto_raster::Surface;
 
 fn pattern(name: &str) -> Pattern {
     let mut s = Surface::new(PixelFormat::RGBA8);

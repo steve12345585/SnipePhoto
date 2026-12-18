@@ -3,19 +3,19 @@
 
 use egui::{Event, Modifiers, vec2};
 use egui_kittest::Harness;
-use photocraft_engine::layer_multi_cmds::layer_bounds;
+use snipephoto_engine::layer_multi_cmds::layer_bounds;
 use serde_json::json;
 
 use crate::state::Tool;
-use crate::{PhotocraftApp, Services};
+use crate::{SnipePhotoApp, Services};
 
-type Window = Harness<'static, Box<PhotocraftApp>>;
+type Window = Harness<'static, Box<SnipePhotoApp>>;
 
 /// The whole window on a document with two filled pixel layers, A and B, and the Move tool.
 fn window() -> Window {
     let mut w = Harness::builder().with_size(vec2(1400.0, 900.0)).with_pixels_per_point(1.0).with_max_steps(64).build_eframe(|cc| {
-        PhotocraftApp::setup_context(&cc.egui_ctx, Default::default());
-        let mut app = PhotocraftApp::with_context(cc.egui_ctx.clone(), photocraft_engine::Session::new(), Services::default());
+        SnipePhotoApp::setup_context(&cc.egui_ctx, Default::default());
+        let mut app = SnipePhotoApp::with_context(cc.egui_ctx.clone(), snipephoto_engine::Session::new(), Services::default());
         app.background_jobs = false;
         app.run("file.new", json!({"width": 400, "height": 300, "background": "white"})).unwrap();
         for (name, x) in [("A", 20), ("B", 200)] {

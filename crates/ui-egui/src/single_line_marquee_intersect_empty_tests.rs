@@ -1,13 +1,13 @@
 use egui::Modifiers;
-use photocraft_geom::Rect;
+use snipephoto_geom::Rect;
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::canvas::{ToolEvent, tool_event};
 use crate::state::Tool;
 
-fn app(tool: Tool, mode: u8) -> Box<PhotocraftApp> {
-    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
+fn app(tool: Tool, mode: u8) -> Box<SnipePhotoApp> {
+    let mut app = SnipePhotoApp::new(snipephoto_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({"width": 120, "height": 80})).unwrap();
     app.ui.extras.snap = false;
     app.ui.tool = tool;
@@ -15,7 +15,7 @@ fn app(tool: Tool, mode: u8) -> Box<PhotocraftApp> {
     app
 }
 
-fn click_line(app: &mut PhotocraftApp) {
+fn click_line(app: &mut SnipePhotoApp) {
     tool_event(app, ToolEvent::Down { x: 18.5, y: 24.5, pressure: 1.0 }, Modifiers::NONE);
     tool_event(app, ToolEvent::Up { x: 18.5, y: 24.5 }, Modifiers::NONE);
 }

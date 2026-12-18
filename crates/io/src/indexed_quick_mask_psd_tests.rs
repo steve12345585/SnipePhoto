@@ -2,10 +2,10 @@
 //! (#19866).
 
 use craft_psd::{ColorMode as PsdMode, PsdFile};
-use photocraft_color::{Color, ColorMode, PixelFormat, SampleType};
-use photocraft_doc::{AlphaChannel, ColorIndicates, ColorTable, Document, Size};
-use photocraft_geom::Rect;
-use photocraft_raster::Surface;
+use snipephoto_color::{Color, ColorMode, PixelFormat, SampleType};
+use snipephoto_doc::{AlphaChannel, ColorIndicates, ColorTable, Document, Size};
+use snipephoto_geom::Rect;
+use snipephoto_raster::Surface;
 
 /// A 16-colour Indexed document in Quick Mask over 50,25-150,75, with a non-default overlay.
 fn indexed_in_quick_mask() -> Document {

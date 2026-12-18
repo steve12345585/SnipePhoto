@@ -4,30 +4,30 @@
 
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::canvas::ToolEvent;
 use crate::state::Tool;
 
-fn app() -> Box<PhotocraftApp> {
-    let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
+fn app() -> Box<SnipePhotoApp> {
+    let mut app = SnipePhotoApp::new(snipephoto_engine::Session::new(), crate::Services::default());
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.ui.tool = Tool::Count;
     app
 }
 
-fn press(app: &mut PhotocraftApp, x: f64, y: f64) {
+fn press(app: &mut SnipePhotoApp, x: f64, y: f64) {
     crate::canvas::tool_event(app, ToolEvent::Down { x, y, pressure: 1.0 }, egui::Modifiers::NONE);
 }
 
-fn release(app: &mut PhotocraftApp, x: f64, y: f64) {
+fn release(app: &mut SnipePhotoApp, x: f64, y: f64) {
     crate::canvas::tool_event(app, ToolEvent::Up { x, y }, egui::Modifiers::NONE);
 }
 
-fn points(app: &PhotocraftApp) -> Vec<[f64; 2]> {
+fn points(app: &SnipePhotoApp) -> Vec<[f64; 2]> {
     app.session.active().unwrap().doc.measurement.count_groups.first().map(|g| g.points.clone()).unwrap_or_default()
 }
 
-fn steps(app: &PhotocraftApp) -> usize {
+fn steps(app: &SnipePhotoApp) -> usize {
     app.session.active().unwrap().history.past_len()
 }
 

@@ -2,7 +2,7 @@
 
 use serde_json::json;
 
-use photocraft_engine::Session;
+use snipephoto_engine::Session;
 
 fn session() -> Session {
     let mut s = Session::new();

@@ -1,4 +1,4 @@
-use photocraft_doc::{LayerContent, LayerId, VectorMask};
+use snipephoto_doc::{LayerContent, LayerId, VectorMask};
 use serde_json::json;
 
 use crate::Session;

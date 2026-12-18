@@ -2,11 +2,11 @@
 //! tagged linear sRGB, R = G = B = the file's value (above 1 kept), alpha kept; RGB files are
 //! unchanged.
 
-use photocraft_color::{ColorMode, SampleType};
-use photocraft_doc::Document;
-use photocraft_geom::Rect;
-use photocraft_io::{ImportOptions, ImportResult, exr_parts, import, import_file};
-use photocraft_raster::Interrupt;
+use snipephoto_color::{ColorMode, SampleType};
+use snipephoto_doc::Document;
+use snipephoto_geom::Rect;
+use snipephoto_io::{ImportOptions, ImportResult, exr_parts, import, import_file};
+use snipephoto_raster::Interrupt;
 
 const W: u32 = 32;
 const H: u32 = 16;
@@ -73,7 +73,7 @@ fn rgba() -> Vec<u8> {
 
 /// File > Open: the file from disk.
 fn open_file(tag: &str, bytes: &[u8]) -> ImportResult {
-    let path = std::env::temp_dir().join(format!("photocraft-14069-{tag}-{}.exr", std::process::id()));
+    let path = std::env::temp_dir().join(format!("snipephoto-14069-{tag}-{}.exr", std::process::id()));
     std::fs::write(&path, bytes).unwrap();
     let result = import_file("f.exr", &path, &ImportOptions::default(), &Interrupt::NONE);
     let _ = std::fs::remove_file(&path);

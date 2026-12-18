@@ -4,10 +4,10 @@
 //! one document ([`import`]), with an optional additive beauty precomp from the AOVs.
 
 use craft_cms::Builtin;
-use photocraft_codecs::{self as codecs, ChannelLayout, DecodeOptions, Image, SampleType};
-use photocraft_color::{ColorMode, SampleType as DocSample};
-use photocraft_doc::{Document, Layer, LayerContent, Size};
-use photocraft_raster::Surface;
+use snipephoto_codecs::{self as codecs, ChannelLayout, DecodeOptions, Image, SampleType};
+use snipephoto_color::{ColorMode, SampleType as DocSample};
+use snipephoto_doc::{Document, Layer, LayerContent, Size};
+use snipephoto_raster::Surface;
 
 use crate::{ImportResult, IoError, flat::image_surface};
 

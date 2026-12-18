@@ -6,11 +6,11 @@ use craft::layers::ui::panel::MenuTarget;
 use craft::layers::ui::tree::{LayerRowKey, LayerTree};
 use craft::ui::contract::Entry;
 use craft::ui::menu::MenuRow;
-use photocraft_doc::LayerId;
-use photocraft_engine::Session;
+use snipephoto_doc::LayerId;
+use snipephoto_engine::Session;
 use serde_json::json;
 
-use crate::PhotocraftApp;
+use crate::SnipePhotoApp;
 use crate::layers_panel_nodes::painted_layer;
 use crate::panels::layers_tree::{COLLAPSE_ALL, LAYER_CLEANUP, PhotoLayers, RENAME, row_menu, row_menu_rows};
 
@@ -62,20 +62,20 @@ const WITH_SHORTCUT: &[&str] = &[
 ];
 
 struct Doc {
-    app: Box<PhotocraftApp>,
+    app: Box<SnipePhotoApp>,
     first: LayerId,
     second: LayerId,
     pixel: LayerId,
     other: LayerId,
 }
 
-fn active(app: &PhotocraftApp) -> LayerId {
+fn active(app: &SnipePhotoApp) -> LayerId {
     app.session.active().unwrap().active_layer.unwrap()
 }
 
 /// Two top-level groups, each holding a painted layer, and two pixel layers above them.
 fn setup() -> Doc {
-    let mut app = PhotocraftApp::new(Session::new(), crate::Services::default());
+    let mut app = SnipePhotoApp::new(Session::new(), crate::Services::default());
     app.run("file.new", json!({"width": 120, "height": 80, "background": "white"})).unwrap();
     painted_layer(&mut app, "A");
     app.run("layer.groupLayers", json!({"name": "G1"})).unwrap();
@@ -91,7 +91,7 @@ fn setup() -> Doc {
     Doc { app, first, second, pixel, other }
 }
 
-fn select_all_of(app: &mut PhotocraftApp, ids: &[LayerId]) {
+fn select_all_of(app: &mut SnipePhotoApp, ids: &[LayerId]) {
     app.run("layer.select", json!({"layers": ids.iter().map(|id| id.0).collect::<Vec<_>>()})).unwrap();
 }
 
@@ -102,7 +102,7 @@ fn target(on: LayerId) -> MenuTarget<LayerId> {
     target
 }
 
-fn menu_of(app: &mut PhotocraftApp, selected: &[LayerId], on: LayerId) -> Vec<Entry<String>> {
+fn menu_of(app: &mut SnipePhotoApp, selected: &[LayerId], on: LayerId) -> Vec<Entry<String>> {
     select_all_of(app, selected);
     let st = app.session.active().unwrap();
     let tree = PhotoLayers::new(app, st, &Default::default(), false, None);

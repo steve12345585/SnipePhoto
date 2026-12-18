@@ -2,13 +2,13 @@
 //! File › Export › Layer Comps to Files.
 //!
 //! A comp records every layer's visibility, position and appearance; its three options choose
-//! which of them applying restores (see [`photocraft_doc::comps`]). Comps live in the document,
+//! which of them applying restores (see [`snipephoto_doc::comps`]). Comps live in the document,
 //! so every change here is one undoable history step. Commands that act on "the" comp take
 //! `"comp": id | name` and default to the comp applied (or created) last.
 
-use photocraft_doc::comps::{capture_states, layer_position, next_comp_id};
-use photocraft_doc::{CompAppearance, CompLayerState, Document, LayerComp, LayerId};
-use photocraft_engine_core::artboard_cmds;
+use snipephoto_doc::comps::{capture_states, layer_position, next_comp_id};
+use snipephoto_doc::{CompAppearance, CompLayerState, Document, LayerComp, LayerId};
+use snipephoto_engine_core::artboard_cmds;
 use serde_json::{Value, json};
 
 use crate::commands::CommandSpec;

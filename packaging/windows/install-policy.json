@@ -1,302 +1,302 @@
 {
-  "id": "photocraft",
-  "name": "PhotoCraft",
+  "id": "snipephoto",
+  "name": "Snipe Photo",
   "upgradeCode": "D9660F32-2D0A-4ABE-B73D-17BE25F1542C",
   "sources": [
-    "photocraft.wxs"
+    "snipephoto.wxs"
   ],
-  "icon": "assets/app-icon/photocraft.ico",
+  "icon": "assets/app-icon/snipephoto.ico",
   "localization": [
-    "photocraft.en-us.wxl"
+    "snipephoto.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "photocraft-cli.exe",
-    "photocraft.exe"
+    "snipephoto-cli.exe",
+    "snipephoto.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Classes\\Photocraft.PhotoshopDocument\\shell\\open\\command",
+      "Software\\Classes\\Snipe Photo.PhotoshopDocument\\shell\\open\\command",
       "",
-      "\"[#PhotocraftExe]\" \"%1\""
+      "\"[#SnipePhotoExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Photocraft.Image\\shell\\open\\command",
+      "Software\\Classes\\Snipe Photo.Image\\shell\\open\\command",
       "",
-      "\"[#PhotocraftExe]\" \"%1\""
+      "\"[#SnipePhotoExe]\" \"%1\""
     ],
     [
       "-1",
       "Software\\Classes\\.psd\\OpenWithProgids",
-      "Photocraft.PhotoshopDocument",
+      "Snipe Photo.PhotoshopDocument",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.psb\\OpenWithProgids",
-      "Photocraft.PhotoshopDocument",
+      "Snipe Photo.PhotoshopDocument",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.pdn\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ora\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.kra\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.krz\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.png\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpg\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.jpeg\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tif\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tiff\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.webp\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.gif\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.bmp\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.tga\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.exr\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.hdr\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.avif\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.qoi\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
       "Software\\Classes\\.ico\\OpenWithProgids",
-      "Photocraft.Image",
+      "Snipe Photo.Image",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe",
+      "Software\\Classes\\Applications\\snipephoto.exe",
       "FriendlyAppName",
-      "PhotoCraft"
+      "Snipe Photo"
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\shell\\open\\command",
+      "Software\\Classes\\Applications\\snipephoto.exe\\shell\\open\\command",
       "",
-      "\"[#PhotocraftExe]\" \"%1\""
+      "\"[#SnipePhotoExe]\" \"%1\""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".pcraft",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".psd",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".psb",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".pdn",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".ora",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".kra",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".krz",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".png",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".jpg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".jpeg",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".tif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".tiff",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".webp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".gif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".bmp",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".tga",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".exr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".hdr",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".avif",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".qoi",
       ""
     ],
     [
       "-1",
-      "Software\\Classes\\Applications\\photocraft.exe\\SupportedTypes",
+      "Software\\Classes\\Applications\\snipephoto.exe\\SupportedTypes",
       ".ico",
       ""
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\photocraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\snipephoto.exe",
       "",
-      "[#PhotocraftExe]"
+      "[#SnipePhotoExe]"
     ],
     [
       "-1",
-      "Software\\PhotoCraft",
+      "Software\\Snipe Photo",
       "InstallDir",
       "[INSTALLFOLDER]"
     ]

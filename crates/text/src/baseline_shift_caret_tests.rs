@@ -1,8 +1,8 @@
 //! #21625: baseline shift moves a run's glyphs off their line, and the caret and the marks drawn on
 //! the line while editing move with them.
 
-use photocraft_doc::TextLayer;
-use photocraft_doc::text::{CharStyle, Orientation, TextRun};
+use snipephoto_doc::TextLayer;
+use snipephoto_doc::text::{CharStyle, Orientation, TextRun};
 
 use crate::render::ink_bounds;
 use crate::{TextEngine, TextLayout};
