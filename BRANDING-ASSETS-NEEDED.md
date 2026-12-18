@@ -10,7 +10,7 @@ upstream-side decision. Companion to the same document in SnipeVector.
   `snipephoto.icns`, full hicolor set under `com.snipebrowser.snipe-photo`.
 - `docs/brand/snipe-photo-wordmark.png` + `snipe-photo-icon.png` from the Craft exports.
 - `docs/brand/LICENSE-brand.txt` rewritten for the Snipe marks (Snipe Group Limited).
-- `NOTICE` brand clause rewritten; upstream ArtCraft marks removed from the tree (see POTATO
+- `NOTICE` brand clause rewritten; upstream Snipe marks removed from the tree (see POTATO
   deletion note below).
 - `assets/app-icon/LICENSE.txt` + `README.md` rewritten for the new art.
 - File format: writes `.snipephoto`, reads `.snipephoto` and `.pcraft`
@@ -51,7 +51,7 @@ upstream-side decision. Companion to the same document in SnipeVector.
 
 - `craft-pcraft-format` crate name and the `.pcraft` read path (external crate name unchanged;
   `craft_pcraft_format` is not renamed).
-- `PhotoCraft`/`ArtCraft` strings in `LICENSE-MIT`, `NOTICE` copyright line, `ATTRIBUTION.md`
+- `PhotoCraft`/`Snipe` strings in `LICENSE-MIT`, `NOTICE` copyright line, `ATTRIBUTION.md`
   provenance rows, image `LICENSE-*` files, and code comments citing upstream issue numbers.
 - `docs/images/*/LICENSE-MIT` files (third-party image provenance).
 

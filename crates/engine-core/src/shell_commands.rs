@@ -83,6 +83,7 @@ pub const SHELL_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("window.previousDocument", "Previous Document", &[], Some("Ctrl+Shift+Tab")),
     ("edit.search", "Search…", &["Edit"], Some("Cmd+F")),
     ("help.discord", "Join the Snipe Discord…", &["Help"], None),
+    ("help.support", "Support Forums…", &["Help"], None),
     ("help.website", "Snipe Photo Website", &["Help"], None),
     ("help.snipeWebsite", "Snipe Website", &["Help"], None),
     ("help.github", "Snipe Photo on GitHub", &["Help"], None),

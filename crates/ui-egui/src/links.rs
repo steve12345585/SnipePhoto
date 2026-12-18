@@ -12,10 +12,11 @@ pub const APP_PAGE: &str = "https://github.com/steve12345585/SnipePhoto";
 pub const TUTORIALS: &str = "https://github.com/steve12345585/SnipePhoto/tutorials";
 pub const GITHUB: &str = "https://github.com/steve12345585/SnipePhoto";
 pub const ISSUES: &str = "https://github.com/steve12345585/SnipePhoto/issues";
+pub const FORUM: &str = "https://snipesearch.proboards.com/board/10/snipe-photo";
 
 /// Help-menu link commands: (id, url). Labels live in `menus::UI_COMMANDS`.
 pub const COMMANDS: &[(&str, &str)] =
-    &[("help.discord", DISCORD), ("help.website", APP_PAGE), ("help.snipeWebsite", ARTCRAFT_WEBSITE), ("help.github", GITHUB), ("help.reportIssue", ISSUES)];
+    &[("help.discord", DISCORD), ("help.support", FORUM), ("help.website", APP_PAGE), ("help.snipeWebsite", ARTCRAFT_WEBSITE), ("help.github", GITHUB), ("help.reportIssue", ISSUES)];
 
 pub fn url_for(id: &str) -> Option<&'static str> {
     static URLS: std::sync::OnceLock<std::collections::HashMap<&'static str, &'static str>> = std::sync::OnceLock::new();

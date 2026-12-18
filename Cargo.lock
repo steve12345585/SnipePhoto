@@ -8013,7 +8013,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "arboard",
  "async-io",
@@ -8073,7 +8073,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-algo"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft",
  "craft-develop",
@@ -8093,7 +8093,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-automation"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.23.1",
  "cap-std",
@@ -8126,7 +8126,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-cli"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "clap",
  "clap_complete",
@@ -8153,7 +8153,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-color"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-cms",
  "craft-tracked",
@@ -8163,7 +8163,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-compose"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-cms",
  "criterion",
@@ -8180,7 +8180,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-doc"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-tracked",
  "craft-ui-macros",
@@ -8193,7 +8193,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-engine"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "blake3",
  "craft-affinity",
@@ -8225,7 +8225,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-engine-core"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -8276,7 +8276,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-engine-paint"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-cms",
  "rayon",
@@ -8295,7 +8295,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-engine-vector"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -8324,7 +8324,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-format"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "blake3",
  "craft-image-codecs",
@@ -8350,7 +8350,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-geom"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-tracked",
  "craft-ui-macros",
@@ -8359,7 +8359,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-gpu"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "bytemuck",
  "craft-cms",
@@ -8380,7 +8380,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-io"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "blake3",
  "craft",
@@ -8428,14 +8428,14 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-ipp"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-ipp",
 ]
 
 [[package]]
 name = "snipephoto-oil-round-proof"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "rayon",
  "snipephoto-algo",
@@ -8443,7 +8443,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-ops"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-tracked",
  "craft-ui-macros",
@@ -8452,7 +8452,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-paint"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.23.1",
  "craft-cms",
@@ -8469,7 +8469,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-plugins"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "rayon",
  "rustix 1.1.6",
@@ -8485,7 +8485,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-raster"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-tracked",
  "craft-ui-macros",
@@ -8504,7 +8504,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-raw"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-develop",
  "craft-image-codecs",
@@ -8519,7 +8519,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-testkit"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "memory-stats",
  "serde_json",
@@ -8528,7 +8528,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-text"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.23.1",
  "craft-font-catalog",
@@ -8547,7 +8547,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-ui-egui"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -8597,7 +8597,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-vector"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "rayon",
  "snipephoto-color",
@@ -8608,7 +8608,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-web"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "craft-image-codecs",
  "craft-psd",
@@ -8631,7 +8631,7 @@ dependencies = [
 
 [[package]]
 name = "snipephoto-web-boot"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "flate2",
  "js-sys",
@@ -10887,7 +10887,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.24.7"
+version = "0.24.8"
 dependencies = [
  "chrono",
  "craft",
