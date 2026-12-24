@@ -15,6 +15,15 @@
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.snipebrowser.snipe-photo.png")),
     accent: Some([0x2f, 0x7b, 0xf5]),
+    id: "snipephoto",
+    name: "Snipe Photo",
+    tagline: "Image editing",
+    repo: "steve12345585/SnipePhoto",
+    former_ids: &["photocraft"],
+    former_names: &["PhotoCraft"],
+    developer: "Snipe Group Limited",
+    bundle_id_override: Some("com.snipebrowser.snipe-photo"),
+
     ..craft::update::suite::PHOTOCRAFT
 };
 

@@ -224,17 +224,20 @@ Remove-Item -Recurse -Force $Check -ErrorAction SilentlyContinue
 # binaries (#688). Signing doesn't change the PDB signature an exe records, so they match the
 # signed exes; a rebuild of the same commit writes a PDB that doesn't.
 $Symbols = Join-Path $TargetDir "windows-package\snipephoto-$Version-windows-$Arch-symbols"
-Remove-Item -Recurse -Force $Symbols -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force -Path $Symbols | Out-Null
-foreach ($pdb in 'snipephoto.pdb', 'snipephoto_cli.pdb') {
-  $p = Join-Path $Bin $pdb
-  if (-not (Test-Path $p)) { throw "$pdb is missing from $($Bin), where the release build writes it" }
-  Copy-Item $p $Symbols
+$missingPdb = @('snipephoto.pdb', 'snipephoto_cli.pdb') | Where-Object { -not (Test-Path (Join-Path $Bin $_)) }
+if ($missingPdb.Count -gt 0) {
+  # Los builds GNU (x86_64-pc-windows-gnu) llevan la depuración DWARF en el exe y no generan
+  # PDB; el zip de símbolos solo aplica a builds MSVC.
+  Write-Output "symbols zip skipped: $($missingPdb -join ', ') no existen en $Bin (build no-MSVC)"
+} else {
+  Remove-Item -Recurse -Force $Symbols -ErrorAction SilentlyContinue
+  New-Item -ItemType Directory -Force -Path $Symbols | Out-Null
+  foreach ($pdb in 'snipephoto.pdb', 'snipephoto_cli.pdb') { Copy-Item (Join-Path $Bin $pdb) $Symbols }
+  Copy-Item (Join-Path $PSScriptRoot 'symbols.txt') $Symbols
+  $SymbolsZip = Join-Path $Dist "snipephoto-$Version-windows-$Arch-symbols.zip"
+  Remove-Item -Force $SymbolsZip -ErrorAction SilentlyContinue
+  Compress-Archive -Path $Symbols -DestinationPath $SymbolsZip
 }
-Copy-Item (Join-Path $PSScriptRoot 'symbols.txt') $Symbols
-$SymbolsZip = Join-Path $Dist "snipephoto-$Version-windows-$Arch-symbols.zip"
-Remove-Item -Force $SymbolsZip -ErrorAction SilentlyContinue
-Compress-Archive -Path $Symbols -DestinationPath $SymbolsZip
 
 # Smoke-test the CLI when this machine can run it. An ARM64 build made on an x64 runner can't run
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
@@ -244,4 +247,4 @@ if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
 } else {
   Write-Output "skipping snipephoto-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
-Get-Item $Msi, $Zip, $SymbolsZip | Format-Table Name, Length
+Get-Item @($Msi, $Zip, $SymbolsZip).Where({ $_ }) | Format-Table Name, Length
